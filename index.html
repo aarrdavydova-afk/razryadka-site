@@ -16,8 +16,20 @@
   <script src="motion.js" defer></script>
   <script src="faq.js" defer></script>
   <script src="closing.js" defer></script>
+<!-- Yandex.Metrika counter -->
+<script>
+(function(m,e,t,r,i,k,a){
+ m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+ m[i].l=1*new Date();
+ for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r)return;}
+ k=e.createElement(t);a=e.getElementsByTagName(t)[0];k.async=1;k.src=r;a.parentNode.insertBefore(k,a);
+})(window,document,'script','https://mc.yandex.ru/metrika/tag.js?id=115263396','ym');
+ym(115263396,'init',{ssr:true,webvisor:true,clickmap:true,referrer:document.referrer,url:location.href,accurateTrackBounce:true,trackLinks:true});
+</script>
+<!-- /Yandex.Metrika counter -->
 </head>
 <body>
+<noscript><div><img src="https://mc.yandex.ru/watch/115263396" style="position:absolute;left:-9999px;" alt=""></div></noscript>
   <main>
     <section class="forest-scroll" id="forest" aria-label="Разрядка — первый экран">
       <div class="forest-stage">
@@ -94,9 +106,9 @@
         <figure class="about-practice about-practice-2" aria-label="Освободи голову">
           <div class="about-card-content">
             <img class="about-card-art" src="assets/practice/Practice-2-live.svg" width="368" height="520" alt="Освободи голову — запиши мысли" draggable="false">
-            <input class="about-answer about-answer-1" type="text" aria-label="Что меня беспокоит?" placeholder="Всё, что приходит в голову…" autocomplete="off">
-            <input class="about-answer about-answer-2" type="text" aria-label="На что я могу повлиять?" placeholder="То, что зависит от меня…" autocomplete="off">
-            <input class="about-answer about-answer-3" type="text" aria-label="Какой шаг могу сделать?" placeholder="Даже самый маленький шаг…" autocomplete="off">
+            <input class="ym-disable-keys about-answer about-answer-1" type="text" aria-label="Что меня беспокоит?" placeholder="Всё, что приходит в голову…" autocomplete="off">
+            <input class="ym-disable-keys about-answer about-answer-2" type="text" aria-label="На что я могу повлиять?" placeholder="То, что зависит от меня…" autocomplete="off">
+            <input class="ym-disable-keys about-answer about-answer-3" type="text" aria-label="Какой шаг могу сделать?" placeholder="Даже самый маленький шаг…" autocomplete="off">
             <div class="about-votes" role="group" aria-label="Помогла ли практика «Освободи голову»?">
               <button class="about-vote about-vote-yes" type="button" aria-label="Да, помогла" aria-pressed="false"></button>
               <button class="about-vote about-vote-no" type="button" aria-label="Нет, не помогла" aria-pressed="false"></button>
@@ -235,7 +247,7 @@
             <form class="closing-form">
               <div class="closing-field">
                 <label class="closing-sr-only" for="closing-email">Электронная почта</label>
-                <input id="closing-email" name="email" type="email" autocomplete="email" placeholder="Введите почту" required>
+                <input class="ym-disable-keys" id="closing-email" name="email" type="email" autocomplete="email" placeholder="Введите почту" required>
                 <button type="submit">Отправить <span aria-hidden="true">→</span></button>
               </div>
               <p class="closing-status" role="status" aria-live="polite"></p>

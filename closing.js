@@ -70,6 +70,7 @@
   const status = form?.querySelector('.closing-status');
   form?.addEventListener('submit', event => {
     event.preventDefault();
+    if (typeof window.ym === 'function') window.ym(115263396, 'reachGoal', 'signup_attempt');
     if (status) status.textContent = 'Форма пока не подключена. Адрес не отправлен.';
   });
 })();
