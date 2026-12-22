@@ -64,13 +64,45 @@
   window.addEventListener('hashchange', () => revealSignup(false));
   revealSignup(true);
 
-  // Реальная рассылка пока не подключена. Не имитируем отправку заявки
-  // и не сохраняем email без согласованного получателя.
+  // Отправляем только email из формы. Метрика получает событие без персональных данных.
   const form = panel.querySelector('.closing-form');
   const status = form?.querySelector('.closing-status');
-  form?.addEventListener('submit', event => {
+  const button = form?.querySelector('button[type="submit"]');
+  const email = form?.querySelector('input[name="email"]');
+  let sending = false;
+  form?.addEventListener('submit', async event => {
     event.preventDefault();
-    if (typeof window.ym === 'function') window.ym(115263396, 'reachGoal', 'signup_attempt');
-    if (status) status.textContent = 'Форма пока не подключена. Адрес не отправлен.';
+    if (sending || !form.reportValidity()) return;
+    sending = true;
+    const data = new FormData(form);
+    if (button) button.disabled = true;
+    if (email) email.readOnly = true;
+    form.setAttribute('aria-busy', 'true');
+    if (status) status.textContent = 'Отправляем заявку…';
+
+    try {
+      const response = await fetch(form.action, {
+        method: 'POST',
+        body: data,
+        headers: { Accept: 'application/json' }
+      });
+      const result = await response.json();
+      if (!response.ok || result.ok === false || result.errors?.length) {
+        throw new Error('Formspree rejected the submission');
+      }
+      form.reset();
+      if (status) status.textContent = 'Спасибо! Сообщим о запуске приложения.';
+      // Конверсия только после подтверждения от сервера, а не при клике.
+      try {
+        if (typeof window.ym === 'function') window.ym(115263396, 'reachGoal', 'signup_success');
+      } catch (_) { /* Аналитика не должна мешать успешной заявке. */ }
+    } catch (_) {
+      if (status) status.textContent = 'Не удалось подтвердить отправку. Попробуйте позже.';
+    } finally {
+      sending = false;
+      if (button) button.disabled = false;
+      if (email) email.readOnly = false;
+      form.removeAttribute('aria-busy');
+    }
   });
 })();
