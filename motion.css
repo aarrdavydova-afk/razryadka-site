@@ -1,0 +1,71 @@
+/* «О нас» — прозрачный верхний слой над соседними экранами.
+   Вход и выход происходят без отдельного пустого фона. */
+html { overflow-x: clip; }
+/* Колесо и тачпад: только одна система сглаживания за кадр. */
+html.is-wheel-smoothing { scroll-behavior: auto; }
+.about-stage { position: relative; z-index: 4; }
+.about-anchor, .advantages-anchor { position: absolute; top: 0; width: 1px; height: 1px; pointer-events: none; }
+.about-pin, .advantages-stage { position: relative; }
+@media (min-width: 851px) and (prefers-reduced-motion: no-preference) {
+  /* Проблема остаётся закреплённой под всем въездом голубой панели.
+     Отрицательный отступ компенсирует её высоту и добавленный участок
+     удержания, чтобы вход начинался сразу после чтения «Проблемы». */
+  .has-overlap-motion .next-screen::after {
+    height: calc(var(--reveal-distance) + var(--hold-distance) + 70svh);
+  }
+  .about-stage.is-pinned-motion {
+    height: 300svh;
+    margin-top: calc(-1 * (var(--problem-frame-height, 100svh) + 70svh));
+    pointer-events: none;
+  }
+  /* Преимущества уже стоят под панелью в начале выхода.
+     После выхода продолжают обычный скролл без скачка. */
+  .has-overlap-motion .advantages-stage {
+    margin-top: -170svh;
+    z-index: 3;
+  }
+  .has-overlap-motion .advantages-stage::after {
+    content: ""; display: block; height: 70svh;
+  }
+  .has-overlap-motion .advantages-screen {
+    position: sticky; top: 0; min-height: 100svh;
+  }
+  .has-overlap-motion:not(.is-advantages-underlay) .advantages-stage {
+    visibility: hidden; pointer-events: none;
+  }
+  .has-overlap-motion .advantages-anchor { top: 70svh; }
+
+  /* 70vh входа + 60vh удержания + 70vh выхода, плюс само окно. */
+  .is-pinned-motion .about-anchor { top: 100svh; }
+  .is-pinned-motion .about-pin {
+    position: sticky; top: 0; height: 100svh;
+    overflow: hidden; isolation: isolate;
+    background: transparent; pointer-events: none;
+  }
+  .is-pinned-motion .about-screen {
+    width: 100%; height: 100%; aspect-ratio: auto; pointer-events: auto;
+    border-radius: var(--about-slide-radius, 0px);
+    transform-origin: center center;
+    transform: translate3d(var(--about-slide-x, 0px), var(--about-slide-y, 0px), 0)
+               rotate(var(--about-slide-angle, 0deg)) scale(var(--about-slide-scale, 1));
+  }
+  .is-pinned-motion.is-about-moving .about-screen { will-change: transform; }
+  .is-pinned-motion.is-about-offstage .about-screen { visibility: hidden; }
+  /* Подгоняем макет к высоте окна без обрезки карточек и текста.
+     При исходном соотношении сторон сохраняются позиции и размеры. */
+  .is-pinned-motion .about-heading {
+    top: 3.64%; font-size: min(2.25cqw, 4.1svh);
+  }
+  .is-pinned-motion .about-screen p {
+    top: 16.55%; font-size: min(1.7857cqw, 3.3svh);
+  }
+  .is-pinned-motion .about-deck { top: 31.19%; }
+  .is-pinned-motion .about-practice { width: min(23.5cqw, 38svh); }
+  .is-pinned-motion .about-practice-0 { --y: 51.13%; }
+  .is-pinned-motion .about-practice-1 { --y: 46.24%; }
+  .is-pinned-motion .about-practice-2 { --y: 51.55%; }
+  .is-pinned-motion .about-deck.is-spread .about-practice { top: 46.24%; }
+  @media (hover: none) {
+    .is-pinned-motion .about-deck .about-practice { top: 46.24%; }
+  }
+}

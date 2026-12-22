@@ -1,0 +1,123 @@
+/* Светлый экран «Вопросы»: цвет и типографика экрана «О нас».
+   Внутренняя сетка 12 колонок, по 5 колонок на каждую сторону переписки. */
+.faq-screen {
+  --faq-bg: #C3E2F3;
+  --faq-question-bg: #D9EBF4;
+  --faq-answer-bg: #071B10;
+  --faq-text: #204820;
+  --faq-radius: clamp(12px, 1.15cqw, 20px);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  overflow-anchor: none;
+  container-type: inline-size;
+  width: 100%;
+  min-height: max(100svh, 53.571429vw);
+  background: var(--faq-bg);
+  color: var(--faq-text);
+}
+.faq-heading {
+  position: absolute;
+  left: var(--layout-edge);
+  top: var(--layout-edge);
+  margin: 0;
+  font: 700 var(--section-title-size)/1.2 "Cormorant Garamond", Georgia, serif;
+  letter-spacing: 0;
+}
+.faq-content {
+  position: relative;
+  margin-inline: var(--layout-edge);
+  padding-top: max(calc(var(--layout-edge) + 7.936508cqw), 110px);
+  padding-bottom: max(8cqw, 54px);
+}
+.faq-items { position: relative; }
+.faq-item + .faq-item { margin-top: clamp(13px, 1.35cqw, 24px); }
+.faq-question {
+  width: calc(5 * var(--layout-col));
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: clamp(13px, 1.4cqw, 24px);
+  min-height: clamp(78px, 5.85cqw, 108px);
+  padding: clamp(16px, 1.35cqw, 24px) clamp(18px, 1.6cqw, 29px);
+  border: 0;
+  border-radius: var(--faq-radius);
+  color: var(--faq-text);
+  background: var(--faq-question-bg);
+  cursor: pointer;
+  text-align: left;
+  font: 400 clamp(18px, 1.55cqw, 28px)/1.28 "Golos Text About", "Golos Text Problem", Arial, sans-serif;
+  transition: background-color .22s ease;
+}
+.faq-question:hover { background: #e5f1f7; }
+.faq-question[aria-expanded="true"] { background: #e1eff6; }
+.faq-question:focus-visible { outline: 2px solid #204820; outline-offset: 3px; }
+.faq-icon {
+  position: relative;
+  display: block;
+  width: clamp(19px, 1.55cqw, 28px);
+  aspect-ratio: 1;
+  transition: transform .36s cubic-bezier(.22,.75,.22,1);
+}
+.faq-icon::before, .faq-icon::after {
+  content: "";
+  position: absolute;
+  left: 50%; top: 50%;
+  width: 88%; height: max(2px, .14cqw);
+  border-radius: 1px;
+  background: currentColor;
+  transform: translate(-50%, -50%);
+}
+.faq-icon::after { transform: translate(-50%, -50%) rotate(90deg); }
+.faq-question[aria-expanded="true"] .faq-icon { transform: rotate(45deg); }
+/* Ответ — настоящая следующая строка внутри выбранного вопроса.
+   Раскрывается её высота, а не только видимость, поэтому все следующие
+   вопросы освобождают место и плавно сдвигаются вниз. */
+.faq-answer-slot {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition: grid-template-rows .46s cubic-bezier(.22,.75,.22,1),
+              visibility 0s linear .46s;
+}
+.faq-answer-slot.is-open {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition-delay: 0s;
+}
+.faq-answer-clip { min-height: 0; overflow: hidden; }
+.faq-answer {
+  width: calc(5 * var(--layout-col));
+  margin: clamp(13px, 1.35cqw, 24px) 0 0 auto;
+  padding: clamp(23px, 2.45cqw, 43px) clamp(18px, 1.6cqw, 29px);
+  border-radius: var(--faq-radius);
+  background: var(--faq-answer-bg);
+  color: #fff;
+  font: 400 clamp(18px, 1.55cqw, 28px)/1.35 "Golos Text About", "Golos Text Problem", Arial, sans-serif;
+  transform-origin: right top;
+  opacity: 0;
+  transform: translateY(10px) scale(.985);
+  transition: opacity .12s ease, transform .25s ease;
+}
+.faq-answer p { margin: 0; }
+.faq-answer-slot.is-open .faq-answer {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  transition: opacity .36s ease .04s, transform .42s cubic-bezier(.22,.75,.22,1);
+}
+@media (max-width: 850px) {
+  .faq-screen { min-height: 100svh; }
+  .faq-heading { position: relative; top: auto; left: auto; margin: 64px 6% 34px; font-size: 23px; }
+  .faq-content { margin: 0 6%; padding-top: 0; padding-bottom: 80px; }
+  .faq-question { width: min(94%, 520px); min-height: 76px; padding: 18px; font-size: clamp(17px, 3.2cqw, 22px); }
+  .faq-answer {
+    width: min(94%, 520px);
+    margin: 12px 0 0 auto;
+    padding: 22px 18px;
+    font-size: clamp(17px, 3.2cqw, 22px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .faq-question, .faq-icon, .faq-answer-slot,
+  .faq-answer, .faq-answer-slot.is-open .faq-answer { transition: none; }
+}

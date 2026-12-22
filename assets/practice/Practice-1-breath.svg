@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="368" height="520" viewBox="0 0 368 520" fill="none"><g opacity="0.08" filter="url(#filter0_f_1700_999)">
+<path d="M184 373C246.408 373 297 322.408 297 260C297 197.592 246.408 147 184 147C121.592 147 71 197.592 71 260C71 322.408 121.592 373 184 373Z" fill="#174B34" />
+</g>
+<g opacity="0.14" filter="url(#filter1_f_1700_999)">
+<path d="M184 350C233.706 350 274 309.706 274 260C274 210.294 233.706 170 184 170C134.294 170 94 210.294 94 260C94 309.706 134.294 350 184 350Z" fill="#174B34" />
+</g>
+<g opacity="0.23" filter="url(#filter2_f_1700_999)">
+<path d="M184 328C221.555 328 252 297.555 252 260C252 222.445 221.555 192 184 192C146.445 192 116 222.445 116 260C116 297.555 146.445 328 184 328Z" fill="#174B34" />
+</g>
+<path d="M184 306C209.405 306 230 285.405 230 260C230 234.595 209.405 214 184 214C158.595 214 138 234.595 138 260C138 285.405 158.595 306 184 306Z" fill="#174B34" />
+<path d="M157.512 269.47V265.442H158.937C159.178 264.961 159.374 264.372 159.526 263.675C159.691 262.966 159.817 262.199 159.906 261.376C160.007 260.54 160.077 259.698 160.115 258.849C160.153 257.988 160.172 257.158 160.172 256.36V253.7H168.817V265.442H170.432V269.47H168.722V267H159.222V269.47H157.512ZM160.837 265.442H167.031V255.258H161.92V256.74C161.92 258.665 161.831 260.331 161.654 261.737C161.489 263.143 161.217 264.378 160.837 265.442ZM172.531 267V256.93H174.203V260.73H176.236C177.502 260.73 178.433 261.009 179.029 261.566C179.637 262.123 179.941 262.896 179.941 263.884C179.941 264.517 179.808 265.068 179.542 265.537C179.276 266.006 178.87 266.367 178.326 266.62C177.781 266.873 177.084 267 176.236 267H172.531ZM174.203 265.518H176.141C176.926 265.518 177.477 265.379 177.794 265.1C178.11 264.821 178.269 264.41 178.269 263.865C178.269 263.32 178.11 262.909 177.794 262.63C177.477 262.351 176.926 262.212 176.141 262.212H174.203V265.518ZM181.499 267V256.93H183.171V267H181.499ZM186.41 267V256.93H188.082V265.518H191.749V256.93H193.421V265.518H197.088V256.93H198.76V267H186.41ZM201.791 267V256.93H203.463V264.53L208.669 256.93H210.341V267H208.669V259.4L203.463 267H201.791Z" fill="#F8FAE9" />
+<defs><filter id="filter0_f_1700_999" x="64.2" y="140.2" width="239.6" height="239.6" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix" />
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape" />
+<feGaussianBlur stdDeviation="3.4" result="effect1_foregroundBlur_1700_999" />
+</filter>
+<filter id="filter1_f_1700_999" x="90" y="166" width="188" height="188" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix" />
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape" />
+<feGaussianBlur stdDeviation="2" result="effect1_foregroundBlur_1700_999" />
+</filter>
+<filter id="filter2_f_1700_999" x="112" y="188" width="144" height="144" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix" />
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape" />
+<feGaussianBlur stdDeviation="2" result="effect1_foregroundBlur_1700_999" />
+</filter>
+</defs></svg>

@@ -1,0 +1,104 @@
+/* Сетка лендинга: 1680 × 900, поля 50 px, 12 колонок × 6 рядов.
+   Без заданного межколонника делим внутреннюю область на равные модули.
+   Отступы рассчитываются от ширины, высота рядов — от высоты каждого фрейма.
+   Видимые линии — границы групп по 3 колонки, а не все направляющие Figma. */
+:root {
+  --layout-edge: 2.976190476cqw;
+  --layout-col: calc(94.047619048cqw / 12);
+  --layout-row: calc((100% - 2 * var(--layout-edge)) / 6);
+  --section-title-size: max(23px, 1.785714286cqw);
+}
+.forest-stage { container-type: inline-size; }
+
+/* Единая типографика названий экранов, без изменений цвета. */
+.problem-label,
+.about-screen .about-heading,
+.advantages-heading,
+.audience-heading {
+  margin: 0;
+  font: 700 var(--section-title-size)/1.2 "Cormorant Garamond", Georgia, serif;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  width: auto;
+}
+.audience-heading { height: auto; overflow: visible; clip-path: none; z-index: 2; }
+
+@media (min-width: 721px) {
+  .audience-screen { min-height: 100svh; }
+  .menu, .forest-interface h1, .learn-more { left: var(--layout-edge); }
+  .menu { top: var(--layout-edge); }
+  .forest-interface h1 { top: calc(var(--layout-edge) + 2.333 * var(--layout-row)); }
+  .intro {
+    left: calc(var(--layout-edge) + 3 * var(--layout-col));
+    top: calc(var(--layout-edge) + 3.85 * var(--layout-row));
+    width: calc(3 * var(--layout-col));
+  }
+  .learn-more { top: calc(var(--layout-edge) + 5.1 * var(--layout-row)); }
+
+  .problem-label, .advantages-heading, .audience-heading {
+    left: var(--layout-edge); top: var(--layout-edge);
+  }
+  .problem-heading-first {
+    left: calc(var(--layout-edge) + 3 * var(--layout-col));
+    top: calc(var(--layout-edge) + var(--layout-row));
+    width: calc(7 * var(--layout-col));
+  }
+  .problem-heading-second {
+    left: var(--layout-edge);
+    top: calc(var(--layout-edge) + 2.2 * var(--layout-row));
+    width: calc(7 * var(--layout-col));
+  }
+  .problem-description {
+    left: calc(var(--layout-edge) + 3 * var(--layout-col));
+    top: calc(var(--layout-edge) + 3.75 * var(--layout-row));
+    width: calc(3.25 * var(--layout-col));
+  }
+
+  .advantage { width: calc(3 * var(--layout-col)); }
+  .advantage-1 {
+    left: calc(var(--layout-edge) + 3 * var(--layout-col));
+    top: calc(var(--layout-edge) + .58 * var(--layout-row));
+  }
+  .advantage-2 {
+    left: calc(var(--layout-edge) + 6 * var(--layout-col));
+    top: calc(var(--layout-edge) + .58 * var(--layout-row));
+  }
+  .advantage-3 {
+    left: calc(var(--layout-edge) + 9 * var(--layout-col));
+    top: calc(var(--layout-edge) + 3.05 * var(--layout-row));
+  }
+  .advantage-1 .advantage-description,
+  .advantage-2 .advantage-description,
+  .advantage-3 .advantage-description { left: 0; }
+  .advantage-1 .advantage-description,
+  .advantage-3 .advantage-description { width: calc(2 * var(--layout-col)); }
+  .advantage-2 .advantage-description { width: calc(2.35 * var(--layout-col)); }
+  .audience-card-school { left: calc(var(--layout-edge) + 3 * var(--layout-col)); }
+  .audience-card-student { left: calc(var(--layout-edge) + 6 * var(--layout-col)); }
+  .audience-card-specialist { left: calc(var(--layout-edge) + 9 * var(--layout-col)); }
+  .audience-card { top: calc(var(--layout-edge) + 1.8 * var(--layout-row)); }
+}
+
+@media (min-width: 851px) {
+  .about-screen .about-heading { left: var(--layout-edge); top: var(--layout-edge); }
+  .about-screen .about-intro, .about-screen .about-personal {
+    top: calc(var(--layout-edge) + .75 * var(--layout-row));
+    width: calc(4 * var(--layout-col));
+  }
+  .about-screen .about-intro { left: var(--layout-edge); }
+  .about-screen .about-personal { left: calc(var(--layout-edge) + 8 * var(--layout-col)); }
+  .about-screen .about-deck { top: calc(var(--layout-edge) + 1.75 * var(--layout-row)); }
+}
+@media (max-width: 850px) {
+  .about-screen { padding-inline: 6%; }
+  .about-screen .about-heading { margin-bottom: 32px; }
+}
+@media (max-width: 720px) {
+  .problem-frame { justify-content: flex-start; }
+  .problem-label, .advantages-heading, .audience-heading { font-size: 23px; }
+  .about-screen { padding-top: 64px; }
+  .audience-heading { position: relative; margin-bottom: 32px; white-space: normal; }
+}
+@media (min-width: 721px) and (max-width: 850px) {
+  .about-screen { padding-top: var(--layout-edge); padding-inline: var(--layout-edge); }
+}

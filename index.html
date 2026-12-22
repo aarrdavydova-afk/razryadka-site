@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071B10">
+  <title>Разрядка</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="about.css">
+  <link rel="stylesheet" href="motion.css">
+  <link rel="stylesheet" href="layout.css">
+  <link rel="stylesheet" href="faq.css">
+  <link rel="stylesheet" href="closing.css">
+  <script src="script.js" defer></script>
+  <script src="about.js" defer></script>
+  <script src="motion.js" defer></script>
+  <script src="faq.js" defer></script>
+  <script src="closing.js" defer></script>
+</head>
+<body>
+  <main>
+    <section class="forest-scroll" id="forest" aria-label="Разрядка — первый экран">
+      <div class="forest-stage">
+        <div class="forest-world" aria-hidden="true">
+          <img class="forest-layer layer-bg" src="assets/deers_background.png" alt="" width="1200" height="643" draggable="false">
+          <img class="forest-layer layer-ground" src="assets/deers_layer_1.png" alt="" width="1200" height="336" draggable="false">
+          <img class="forest-layer layer-tree" src="assets/deers_layer_2.png" alt="" width="1200" height="600" draggable="false">
+          <img class="forest-layer layer-front" src="assets/deers_layer_3.png" alt="" width="1200" height="538" draggable="false">
+        </div>
+        <div class="forest-interface">
+          <nav class="menu" aria-label="Разделы лендинга">
+            <a href="#next">Проблема</a>
+            <a href="#about">О нас</a>
+            <a href="#advantages">Преимущества</a>
+            <a href="#audience">Для кого</a>
+            <a href="#faq">Вопросы</a>
+          </nav>
+          <h1>ОСТАВЬ ТРЕВОГУ<br>И СТРЕСС ПОЗАДИ</h1>
+          <p class="intro">Разрядка – приложение для борьбы с тревогой и стрессом</p>
+          <a class="learn-more" href="#next">Узнать больше →</a>
+        </div>
+        <div class="forest-fade" aria-hidden="true"></div>
+      </div>
+    </section>
+    <section class="next-screen" aria-labelledby="problem-label" data-node-id="1609:397">
+      <span class="problem-anchor" id="next" aria-hidden="true"></span>
+      <div class="problem-frame">
+        <p class="problem-label" id="problem-label" data-node-id="1609:401">ПРОБЛЕМА</p>
+        <h2 class="problem-heading problem-heading-first" data-node-id="1609:398">НЕ МОЖЕШЬ<br>СКОНЦЕНТРИРОВАТЬСЯ</h2>
+        <h2 class="problem-heading problem-heading-second" data-node-id="1609:399">A ТРЕВОЖНЫЕ МЫСЛИ<br>НЕ ДАЮТ ПОКОЯ</h2>
+        <div class="problem-description" data-node-id="1609:400">
+          <p>Когда напряжение в организме зашкаливает, начинаются проблемы с концентрацией, тревожные мысли, которые негативно влияют на все аспекты жизни: работа, учеба, отдых.</p>
+          <p>Ты не можешь соредоточиться в нужные моменты, а когда надо отдохнуть не можешь не думать о делах</p>
+        </div>
+        <video class="problem-flower" data-node-id="1594:315" poster="assets/flower-poster.png" width="704" height="560" muted playsinline preload="auto" aria-label="Цветок постепенно увядает">
+          <source src="assets/flower-wilt.webm" type="video/webm">
+          <source src="assets/flower-wilt.mp4" type="video/mp4">
+        </video>
+        <img class="problem-grid problem-grid-primary" src="assets/problem-grid-333.svg" alt="" aria-hidden="true" data-node-id="1609:402" width="1581" height="6661">
+        <img class="problem-grid problem-grid-secondary" src="assets/problem-grid-334.svg" alt="" aria-hidden="true" data-node-id="1609:403" width="1581" height="6661">
+      </div>
+    </section>
+
+    <div class="about-stage" id="about-stage">
+      <span class="about-anchor" id="about" aria-hidden="true"></span>
+      <div class="about-pin">
+    <section class="about-screen" id="about-panel" aria-labelledby="about-heading" data-node-id="1698:880">
+      <h2 class="about-heading" id="about-heading">О НАС</h2>
+      <p class="about-intro">Разрядка – проект для помощи<br class="about-desktop-break"> с тревогой и стрессом благодаря быстрым практикам<br class="about-desktop-break"> и персонализации.</p>
+      <p class="about-personal">Приложение запоминает, что помогло именно вам, и предлагает больше подобных упражнений</p>
+      <div class="about-deck" aria-label="Примеры карточек практик в приложении">
+        <figure class="about-practice about-practice-0" aria-label="Верни фокус">
+          <div class="about-card-content">
+            <img class="about-card-art" src="assets/practice/Practice-0.svg" width="368" height="520" alt="Верни фокус — найди пять предметов, четыре вещи, три звука, два запаха и один вкус" draggable="false">
+            <div class="about-votes" role="group" aria-label="Помогла ли практика «Верни фокус»?">
+              <button class="about-vote about-vote-yes" type="button" aria-label="Да, помогла" aria-pressed="false"></button>
+              <button class="about-vote about-vote-no" type="button" aria-label="Нет, не помогла" aria-pressed="false"></button>
+              <span class="about-sr-only about-vote-status" aria-live="polite"></span>
+            </div>
+          </div>
+        </figure>
+        <figure class="about-practice about-practice-1" aria-label="Замедли дыхание">
+          <div class="about-card-content">
+            <img class="about-card-art" src="assets/practice/Practice-1-base.svg" width="368" height="520" alt="Замедли дыхание — четыре секунды вдох, шесть секунд выдох" draggable="false">
+            <img class="about-breath-image" src="assets/practice/Practice-1-breath.svg" width="368" height="520" alt="" aria-hidden="true" draggable="false">
+            <button type="button" class="about-breath-toggle" aria-label="Приостановить или продолжить дыхательную анимацию" aria-pressed="false"></button>
+            <div class="about-votes" role="group" aria-label="Помогла ли практика «Замедли дыхание»?">
+              <button class="about-vote about-vote-yes" type="button" aria-label="Да, помогла" aria-pressed="false"></button>
+              <button class="about-vote about-vote-no" type="button" aria-label="Нет, не помогла" aria-pressed="false"></button>
+              <span class="about-sr-only about-vote-status" aria-live="polite"></span>
+            </div>
+          </div>
+        </figure>
+        <figure class="about-practice about-practice-2" aria-label="Освободи голову">
+          <div class="about-card-content">
+            <img class="about-card-art" src="assets/practice/Practice-2-live.svg" width="368" height="520" alt="Освободи голову — запиши мысли" draggable="false">
+            <input class="about-answer about-answer-1" type="text" aria-label="Что меня беспокоит?" placeholder="Всё, что приходит в голову…" autocomplete="off">
+            <input class="about-answer about-answer-2" type="text" aria-label="На что я могу повлиять?" placeholder="То, что зависит от меня…" autocomplete="off">
+            <input class="about-answer about-answer-3" type="text" aria-label="Какой шаг могу сделать?" placeholder="Даже самый маленький шаг…" autocomplete="off">
+            <div class="about-votes" role="group" aria-label="Помогла ли практика «Освободи голову»?">
+              <button class="about-vote about-vote-yes" type="button" aria-label="Да, помогла" aria-pressed="false"></button>
+              <button class="about-vote about-vote-no" type="button" aria-label="Нет, не помогла" aria-pressed="false"></button>
+              <span class="about-sr-only about-vote-status" aria-live="polite"></span>
+            </div>
+          </div>
+        </figure>
+      </div>
+    </section>
+      </div>
+    </div>
+
+    <div class="advantages-stage">
+      <span class="advantages-anchor" id="advantages" aria-hidden="true"></span>
+    <section class="advantages-screen" id="advantages-panel" aria-labelledby="advantages-heading" data-node-id="1656:515">
+      <video class="advantages-branch advantages-bloom" poster="assets/advantages-start.png" width="720" height="544" muted playsinline preload="auto" aria-hidden="true" data-node-id="1678:588">
+        <source src="assets/advantages-bloom.webm" type="video/webm">
+        <source src="assets/advantages-bloom.mp4" type="video/mp4">
+      </video>
+      <img class="advantages-branch advantages-static" src="assets/advantages-final.png" alt="" aria-hidden="true" width="720" height="544">
+      <img class="advantages-grid" src="assets/advantages-grid.svg" alt="" aria-hidden="true" width="1581" height="6661" data-node-id="1656:517">
+      <h2 class="advantages-heading" id="advantages-heading" data-node-id="1656:516">ПРЕИМУЩЕСТВА</h2>
+      <article class="advantage advantage-1">
+        <p class="advantage-number" data-node-id="1656:522" aria-hidden="true">01</p>
+        <h3 data-node-id="1656:523">Быстрые практики</h3>
+        <p class="advantage-description" data-node-id="1656:524">Короткая практика помещается в рабочий перерыв или паузу между парами.</p>
+      </article>
+      <article class="advantage advantage-2">
+        <p class="advantage-number" data-node-id="1656:520" aria-hidden="true">02</p>
+        <h3 data-node-id="1656:518">Персонализация</h3>
+        <p class="advantage-description" data-node-id="1656:525">Приложение запомнит, что помогает именно вам и будет подбирать подходящие упражнения</p>
+      </article>
+      <article class="advantage advantage-3">
+        <p class="advantage-number" data-node-id="1656:521" aria-hidden="true">03</p>
+        <h3 data-node-id="1656:519">Без подготовки</h3>
+        <p class="advantage-description" data-node-id="1656:526">Возможность снимать<br>тревогу и стресс<br>в любом месте</p>
+      </article>
+    </section>
+    </div>
+
+    <section class="audience-screen" id="audience" aria-labelledby="audience-heading" data-node-id="1670:545">
+      <h2 class="audience-heading" id="audience-heading">ДЛЯ КОГО</h2>
+      <img class="audience-grid" src="assets/audience-grid.svg" alt="" aria-hidden="true" width="1581" height="6661" data-node-id="1670:546">
+      <div class="audience-cards">
+        <figure class="audience-card audience-card-school" tabindex="0">
+          <span class="audience-photo" data-node-id="1670:548">
+            <img src="assets/audience-school.jpg" alt="" width="736" height="918" draggable="false">
+          </span>
+          <span class="audience-veil" data-node-id="1670:556" aria-hidden="true"></span>
+          <figcaption data-node-id="1670:564">Для школьников</figcaption>
+        </figure>
+        <figure class="audience-card audience-card-student" tabindex="0">
+          <span class="audience-photo" data-node-id="1594:375">
+            <img src="assets/audience-student.jpg" alt="" width="620" height="1102" draggable="false">
+          </span>
+          <span class="audience-veil" data-node-id="1670:557" aria-hidden="true"></span>
+          <figcaption data-node-id="1671:568">Для студентов</figcaption>
+        </figure>
+        <figure class="audience-card audience-card-specialist" tabindex="0">
+          <span class="audience-photo" data-node-id="1670:547">
+            <img src="assets/audience-specialist.jpg" alt="" width="736" height="981" draggable="false">
+          </span>
+          <span class="audience-veil" data-node-id="1670:559" aria-hidden="true"></span>
+          <figcaption data-node-id="1671:570">Для молодых специалистов</figcaption>
+        </figure>
+      </div>
+    </section>
+    <div class="footer-flow">
+      <span class="faq-anchor" id="faq" aria-hidden="true"></span>
+    <section class="faq-screen" id="faq-panel" aria-labelledby="faq-heading">
+      <h2 class="faq-heading" id="faq-heading">ВОПРОСЫ</h2>
+      <div class="faq-content">
+        <div class="faq-items">
+          <div class="faq-item">
+            <button type="button" class="faq-question" id="faq-question-1" aria-expanded="false" aria-controls="faq-answer-1">
+              <span>Можно ли использовать приложение прямо в момент тревоги?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-answer-slot" id="faq-answer-1" role="region" aria-labelledby="faq-question-1" aria-hidden="true" inert>
+              <div class="faq-answer-clip">
+                <div class="faq-answer">
+                  <p>Да. «Разрядка» создана для ситуаций, когда поддержка нужна здесь и сейчас: перед экзаменом, во время рабочего дня или в момент эмоциональной перегрузки.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-question" id="faq-question-2" aria-expanded="false" aria-controls="faq-answer-2">
+              <span>Что делать, если предложенная практика мне не подходит?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-answer-slot" id="faq-answer-2" role="region" aria-labelledby="faq-question-2" aria-hidden="true" inert>
+              <div class="faq-answer-clip">
+                <div class="faq-answer">
+                  <p>Ты можешь оценить практику или выбрать другую. Благодаря обратной связи приложение сможет точнее подбирать упражнения в дальнейшем.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-question" id="faq-question-3" aria-expanded="false" aria-controls="faq-answer-3">
+              <span>Нужен ли опыт выполнения подобных практик?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-answer-slot" id="faq-answer-3" role="region" aria-labelledby="faq-question-3" aria-hidden="true" inert>
+              <div class="faq-answer-clip">
+                <div class="faq-answer">
+                  <p>Нет, все упражнения сопровождаются простыми инструкциями и не требуют предварительной подготовки.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-question" id="faq-question-4" aria-expanded="false" aria-controls="faq-answer-4">
+              <span>Подойдёт ли мне приложение, если я не люблю медитировать?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-answer-slot" id="faq-answer-4" role="region" aria-labelledby="faq-question-4" aria-hidden="true" inert>
+              <div class="faq-answer-clip">
+                <div class="faq-answer">
+                  <p>Да. «Разрядка» не ограничивается медитациями и предлагает разные способы работы с тревогой и напряжением.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="closing-stage">
+      <span class="closing-anchor" id="signup" aria-hidden="true"></span>
+      <div class="closing-pin">
+        <footer class="closing-panel" aria-labelledby="closing-heading" data-node-id="1741:2019">
+          <div class="closing-main">
+            <h2 id="closing-heading">УЗНАЙ ОДНИМ<br>ИЗ ПЕРВЫХ</h2>
+            <p class="closing-intro">Оставьте заявку, если хотите узнать о запуске<br class="closing-desktop-break"> приложения раньше всех</p>
+            <form class="closing-form">
+              <div class="closing-field">
+                <label class="closing-sr-only" for="closing-email">Электронная почта</label>
+                <input id="closing-email" name="email" type="email" autocomplete="email" placeholder="Введите почту" required>
+                <button type="submit">Отправить <span aria-hidden="true">→</span></button>
+              </div>
+              <p class="closing-status" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+          <div class="closing-links">
+            <div class="closing-socials">
+              <h3>Подпишись на нас</h3>
+              <ul>
+                <li><span data-social="dzen" aria-disabled="true">Дзен</span></li>
+                <li><span data-social="vc" aria-disabled="true">VC</span></li>
+                <li><span data-social="telegram" aria-disabled="true">Телеграм</span></li>
+              </ul>
+            </div>
+            <nav class="closing-nav" aria-label="Навигация в подвале">
+              <h3>Навигация</h3>
+              <ul>
+                <li><a href="#forest">Разрядка</a></li>
+                <li><a href="#next">Проблема</a></li>
+                <li><a href="#about">О нас</a></li>
+                <li><a href="#advantages">Преимущества</a></li>
+                <li><a href="#faq">Вопросы</a></li>
+              </ul>
+            </nav>
+          </div>
+        </footer>
+      </div>
+    </div>
+    </div>
+  </main>
+</body>
+</html>

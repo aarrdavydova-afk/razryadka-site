@@ -1,0 +1,128 @@
+/* Финальный экран из фрейма 1741:2019. Голубая подложка продолжает FAQ,
+   а тёмная панель выезжает в пределах того же видимого окна. */
+.footer-flow {
+  position: relative;
+  isolation: isolate;
+  background: #C3E2F3;
+  --closing-edge: clamp(24px, 2.97619vw, 65px);
+}
+.faq-anchor, .closing-anchor {
+  position: absolute; top: 0; left: 0; width: 1px; height: 1px; pointer-events: none;
+}
+.closing-stage { position: relative; z-index: 2; padding: var(--closing-edge); }
+.closing-pin { position: relative; container-type: inline-size; }
+.closing-panel {
+  background: #071B10;
+  color: #fff;
+  border-radius: clamp(30px, 4vw, 65px);
+  min-height: calc(100svh - 2 * var(--closing-edge));
+  padding: clamp(35px, 6svh, 72px) clamp(29px, 3.2cqw, 60px) clamp(32px, 5svh, 60px);
+  display: grid;
+  grid-template-rows: 1fr auto;
+  gap: clamp(22px, 4svh, 52px);
+  font-family: "Golos Text About", "Golos Text", Arial, sans-serif;
+  transform-origin: center;
+}
+.closing-main {
+  width: 100%; align-self: center;
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr));
+  row-gap: clamp(22px, 4svh, 52px);
+}
+.closing-main h2 {
+  grid-column: 1 / -1;
+  font: 700 clamp(38px, 4.35cqw, 78px)/1.12 "Cormorant Garamond", Georgia, serif;
+  margin: 0; letter-spacing: 0; text-transform: uppercase;
+}
+.closing-intro {
+  grid-column: 1 / -1; margin: 0;
+  font-size: clamp(17px, 1.55cqw, 28px); line-height: 1.28;
+}
+.closing-form { grid-column: 1 / 7; position: relative; }
+.closing-field {
+  display: flex; align-items: stretch; gap: 7px; padding: 8px;
+  min-height: 62px; border-radius: clamp(11px, 1.25cqw, 20px);
+  background: #D9EBF4;
+}
+.closing-field input {
+  flex: 1; min-width: 0; width: 100%; border: 0; background: transparent;
+  padding: 8px 10px; outline: none; color: #204820;
+  font: inherit; font-size: clamp(16px, 1.45cqw, 24px);
+}
+.closing-field input::placeholder { color: #204820; opacity: 1; }
+.closing-field:focus-within { outline: 2px solid #fff; outline-offset: 3px; }
+.closing-field button {
+  flex: none; background: #071B10; color: #fff; border: 0; cursor: pointer;
+  padding: 10px clamp(13px, 1.2cqw, 22px); border-radius: clamp(8px, .9cqw, 15px);
+  font: inherit; font-size: clamp(15px, 1.45cqw, 24px); white-space: nowrap;
+  transition: background-color .2s ease;
+}
+.closing-field button:hover { background: #204820; }
+.closing-field button:focus-visible, .closing-links a:focus-visible { outline: 2px solid #C3E2F3; outline-offset: 3px; }
+.closing-status { position: absolute; left: 0; top: 100%; margin: 7px 0 0; font-size: 15px; line-height: 1.3; color: #C3E2F3; }
+.closing-status:empty { display: none; }
+.closing-links { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0; }
+.closing-socials { grid-column: 1 / 7; }
+.closing-nav { grid-column: 9 / 13; }
+.closing-links h3 { margin: 0 0 4px; font: 700 clamp(26px, 2.4cqw, 42px)/1.12 "Cormorant Garamond", Georgia, serif; }
+.closing-links ul { list-style: none; margin: 0; padding: 0; }
+.closing-links li { font-size: clamp(16px, 1.45cqw, 24px); line-height: 1.26; }
+.closing-links a { color: inherit; text-decoration: none; }
+.closing-links a:hover { text-decoration: underline; text-underline-offset: .16em; }
+.closing-sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+}
+/* Под FAQ нет дополнительного экрана: его конец удерживается за панелью.
+   70vh прокрутки отводятся именно движению панели, которая останавливается
+   в финальной позиции на самом конце документа. */
+@media (min-width: 851px) and (min-height: 620px) and (prefers-reduced-motion: no-preference) {
+  .footer-flow.is-closing-motion .faq-screen {
+    position: sticky;
+    top: min(0px, calc(100svh - var(--faq-measured-height, 100svh)));
+    z-index: 1;
+  }
+  .footer-flow.is-closing-motion .faq-screen > * { opacity: var(--closing-underlay-opacity, 1); }
+  .footer-flow.is-closing-motion .closing-stage {
+    height: 170svh;
+    margin-top: -100svh;
+    padding: 0;
+    pointer-events: none;
+  }
+  .footer-flow.is-closing-motion .closing-anchor { top: 70svh; }
+  .footer-flow.is-closing-motion .closing-pin {
+    position: sticky; top: 0; height: 100svh;
+    overflow: hidden; background: transparent; pointer-events: none;
+    padding: var(--closing-edge);
+  }
+  .footer-flow.is-closing-motion .closing-panel {
+    height: 100%; min-height: 0; pointer-events: auto;
+    transform: translate3d(var(--closing-x, 0px), var(--closing-y, 0px), 0)
+      rotate(var(--closing-angle, 0deg)) scale(var(--closing-scale, 1));
+  }
+  .footer-flow.is-closing-motion.is-closing-moving .closing-panel { will-change: transform; }
+  .footer-flow.is-closing-motion.is-closing-hidden .closing-panel { visibility: hidden; }
+  .footer-flow.is-closing-motion .closing-main { row-gap: clamp(18px, 3.8svh, 46px); }
+  .footer-flow.is-closing-motion .closing-main h2 { font-size: min(4.35cqw, 8.1svh); }
+  .footer-flow.is-closing-motion .closing-intro, .footer-flow.is-closing-motion .closing-links li { font-size: min(1.55cqw, 2.6svh); }
+  .footer-flow.is-closing-motion .closing-links h3 { font-size: min(2.4cqw, 4.5svh); }
+  .footer-flow.is-closing-motion .closing-field { min-height: 0; }
+  .footer-flow.is-closing-motion .closing-field button, .footer-flow.is-closing-motion .closing-field input { font-size: min(1.45cqw, 2.55svh); }
+}
+@media (max-width: 850px), (max-height: 619px) {
+  .closing-panel { min-height: 0; padding: 38px 28px; gap: 70px; }
+  .closing-form { grid-column: 1 / -1; }
+  .closing-main h2 { font-size: clamp(36px, 6.2cqw, 64px); }
+  .closing-desktop-break { display: none; }
+  .closing-status { position: static; }
+  .closing-socials { grid-column: 1 / 7; }
+  .closing-nav { grid-column: 7 / 13; padding-left: 14px; }
+}
+@media (max-width: 520px) {
+  .footer-flow { --closing-edge: 14px; }
+  .closing-panel { padding: 40px 22px; border-radius: 30px; }
+  .closing-main h2 { font-size: clamp(32px, 8.3cqw, 48px); }
+  .closing-field { flex-wrap: wrap; }
+  .closing-field input { min-width: 125px; }
+  .closing-links { grid-template-columns: 1fr; gap: 28px; }
+  .closing-socials, .closing-nav { grid-column: 1; padding-left: 0; }
+}

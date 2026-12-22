@@ -1,0 +1,263 @@
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("assets/fonts/CormorantGaramond_700Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+:root {
+  --forest-green: #071B10;
+  --grid-opacity: .12;
+  --menu-green: rgba(15, 88, 76, .94);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { background: var(--forest-green); scroll-behavior: smooth; }
+body { margin: 0; color: white; font-family: "Golos Text", Arial, sans-serif; }
+.forest-scroll { height: 260vh; height: 260svh; position: relative; }
+.forest-stage {
+  position: sticky; top: 0; height: 100vh; height: 100svh;
+  overflow: hidden; isolation: isolate; background: var(--forest-green);
+  --unit: min(0.05952381vw, 0.11111111vh);
+}
+.forest-world {
+  position: absolute; left: 50%; top: 50%; width: 1680px; height: 900px;
+  transform-origin: center; transform: translate(-50%,-50%) scale(var(--fit, 1));
+  pointer-events: none; isolation: isolate;
+}
+/* Координаты слоёв сохранены из Figma (1680 × 900). */
+.forest-layer {
+  position: absolute; display: block; width: 1734px; left: -27px;
+  object-fit: cover; max-width: none; pointer-events: none;
+  will-change: transform; user-select: none;
+}
+/* Общая точка схода: x=450, y=670, переведена в локальные координаты картинок. */
+.layer-bg { top: -29px; height: 929px; transform-origin: 477px 699px; }
+.layer-ground { top: 415px; height: 485px; transform-origin: 477px 255px; }
+.layer-tree { top: -29px; height: 867px; transform-origin: 477px 699px; }
+.layer-front { top: 123px; height: 777px; transform-origin: 477px 547px; }
+.forest-interface { position: absolute; inset: 0; z-index: 1; will-change: opacity, transform; }
+.menu {
+  position: absolute; left: 3.45238%; top: 5.44444%;
+  display: flex; flex-wrap: wrap; align-items: center;
+  gap: max(8px, calc(16 * var(--unit)));
+  font-size: max(14px, calc(23 * var(--unit)));
+}
+.menu a, .menu span, .learn-more {
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--menu-green); backdrop-filter: blur(17.6px);
+  color: #fff; text-decoration: none; border-radius: max(9px,calc(15 * var(--unit)));
+  height: max(35px, calc(53 * var(--unit))); padding: 0 max(16px,calc(30 * var(--unit)));
+  white-space: nowrap;
+}
+.menu > :nth-child(1) { width: calc(193 * var(--unit)); min-width: max-content; }
+.menu > :nth-child(2) { width: calc(156 * var(--unit)); min-width: max-content; }
+.menu > :nth-child(3) { width: calc(240 * var(--unit)); min-width: max-content; }
+.menu > :nth-child(4), .menu > :nth-child(5) { width: calc(185 * var(--unit)); min-width: max-content; }
+.menu a:hover, .learn-more:hover { background: #176f5d; }
+.menu a:focus-visible, .learn-more:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+h1 {
+  margin: 0; position: absolute; left: 3.45238%; top: 40.22222%;
+  font-family: "Cormorant Garamond", Georgia, serif; font-weight: 700;
+  font-size: calc(65 * var(--unit)); line-height: 1.18; letter-spacing: 0;
+}
+.intro {
+  position: absolute; margin: 0; left: 27.38095%; top: 62.33333%;
+  width: calc(378 * var(--unit)); font-size: max(14px,calc(23 * var(--unit)));
+  line-height: 1.2;
+}
+.learn-more {
+  position: absolute; left: 3.45238%; top: 81.33333%;
+  min-width: calc(255 * var(--unit)); font-size: max(14px,calc(23 * var(--unit)));
+}
+.forest-fade { position: absolute; inset: 0; background: var(--forest-green); opacity: 0; z-index: 2; pointer-events: none; will-change: opacity; }
+.next-screen { --reveal-distance: 25svh; --hold-distance: 30svh; position: relative; z-index: 3; margin-top: -100svh; background: transparent; pointer-events: none; }
+.next-screen::after { content: ""; display: block; height: calc(var(--reveal-distance) + var(--hold-distance)); }
+.problem-anchor { position: absolute; top: var(--reveal-distance); left: 0; width: 1px; height: 1px; }
+@media (max-width: 720px) {
+  .menu { left: 5%; right: 5%; top: 4%; gap: 7px; }
+  .menu a, .menu span { width: auto!important; min-width: 0!important; padding: 0 12px; height: 34px; font-size: 13px; }
+  h1 { left: 5%; right: 5%; top: 35%; font-size: clamp(32px, 8vw, 52px); }
+  .intro { left: 5%; top: 56%; width: min(85%, 330px); font-size: 16px; }
+  .learn-more { left: 5%; top: auto; bottom: 12%; min-height: 44px; font-size: 16px; }
+  .forest-interface { background: linear-gradient(90deg,rgba(0,0,0,.25),transparent 90%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+/* Второй экран — Figma 1609:397. Все правила изолированы от первого. */
+@font-face {
+  font-family: "Golos Text Problem";
+  src: url("assets/fonts/GolosText_400Regular.ttf") format("truetype");
+  font-style: normal; font-weight: 400; font-display: swap;
+}
+.next-screen { container-type: inline-size; }
+.problem-frame { position: sticky; top: 0; width: 100%; min-height: 100svh; aspect-ratio: 1680 / 900; overflow: hidden; isolation: isolate; opacity: var(--problem-opacity, 0); will-change: opacity; }
+.problem-frame.is-revealed { pointer-events: auto; }
+.problem-frame p, .problem-frame h2 { margin: 0; }
+.problem-label, .problem-heading {
+  position: absolute; font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 700; line-height: normal; word-break: break-word;
+}
+.problem-label { left: 3.095238%; top: 5.555556%; width: 26.547619%; font-size: 1.785714cqw; }
+.problem-heading { font-size: 3.869048cqw; }
+.problem-label, .problem-heading, .problem-description { z-index: 2; }
+.problem-heading-first { left: 26.79%; top: 18.89%; width: 48.39%; }
+.problem-heading-second { left: 2.97619%; top: 36.444444%; width: 48.392857%; }
+.problem-description {
+  position: absolute; left: 26.845238%; top: 60.111111%; width: 25.654762%;
+  font-family: "Golos Text Problem", "Golos Text", Arial, sans-serif;
+  font-size: 1.369048cqw; font-weight: 400; line-height: normal;
+}
+.problem-flower {
+  position: absolute; display: block; z-index: 1; left: 48.6%; top: 32%;
+  width: 54%; height: auto; object-fit: contain; pointer-events: none;
+  mask-image: linear-gradient(to right, transparent, black 3%, black 97%, transparent), linear-gradient(to bottom, transparent, black 3%, black 97%, transparent);
+  mask-composite: intersect;
+}
+.problem-grid { opacity: var(--grid-opacity); position: absolute; display: block; width: 94.047619%; height: auto; max-width: none; pointer-events: none; }
+.problem-grid-primary { left: 2.97619%; top: -16.111111%; }
+.problem-grid-secondary { left: -367.97619%; top: 1077.333333%; }
+@media (max-width: 720px) {
+  .problem-frame { aspect-ratio: auto; min-height: 100svh; padding: 64px 6% 72px; display: flex; flex-direction: column; justify-content: center; gap: 30px; }
+  .problem-label, .problem-heading, .problem-description { position: relative; left: auto; top: auto; width: auto; z-index: 1; }
+  .problem-label { font-size: 23px; }
+  .problem-heading { font-size: clamp(24px, 5.2cqw, 39px); }
+  .problem-heading-first { align-self: flex-end; }
+  .problem-description { align-self: flex-end; max-width: 90%; font-size: 16px; line-height: 1.4; }
+  .problem-flower { position: relative; left: auto; top: auto; width: min(100%, 440px); height: auto; align-self: center; }
+  .problem-grid-primary { top: -10%; }
+}
+
+/* «Преимущества» — фрейм Figma 1656:515 (1680 × 973).
+   Все координаты исходного фрейма масштабируются пропорционально ширине. */
+.advantages-screen {
+  position: relative; isolation: isolate; overflow: hidden; container-type: inline-size;
+  width: 100%; aspect-ratio: 1680 / 1009; background: var(--forest-green);
+}
+.advantages-branch {
+  position: absolute; z-index: 1; display: block; pointer-events: none;
+  left: -.476190cqw; top: 8.988095cqw; width: 75.238095cqw; height: 56.428571cqw;
+  object-fit: contain; object-position: left top; background: transparent;
+}
+.advantages-grid {
+  position: absolute; z-index: 2; display: block; pointer-events: none;
+  left: 2.976190cqw; top: -202.5cqw; width: 94.047619cqw; height: auto; opacity: var(--grid-opacity);
+}
+.advantages-heading, .advantage { position: absolute; z-index: 3; margin: 0; }
+.advantages-heading, .advantage-number, .advantage h3 {
+  font-family: "Cormorant Garamond", Georgia, serif; font-weight: 700; line-height: normal;
+}
+.advantages-heading { left: 2.976190cqw; top: 2.797619cqw; width: 18.630952cqw; font-size: 1.785714cqw; }
+.advantage { width: 29.761905cqw; }
+.advantage-1 { left: 27.142857cqw; top: 8.154762cqw; }
+.advantage-2 { left: 50.952381cqw; top: 8.214286cqw; }
+.advantage-3 { left: 74.702381cqw; top: 30.357143cqw; }
+.advantage-number, .advantage h3, .advantage-description { position: absolute; margin: 0; }
+.advantage-number { top: 0; left: 0; font-size: 4.761905cqw; }
+.advantage h3 { top: 6.309524cqw; left: 0; width: 100%; font-size: 2.380952cqw; }
+.advantage-3 h3 { top: 6.25cqw; }
+.advantage-description {
+  font-family: "Golos Text Problem", "Golos Text", Arial, sans-serif;
+  font-size: 1.369048cqw; line-height: normal; font-weight: 400;
+}
+.advantage-1 .advantage-description { left: .059524cqw; top: 9.761905cqw; width: 16.190476cqw; }
+.advantage-2 .advantage-description { left: -.059524cqw; top: 9.821429cqw; width: 18.214286cqw; }
+.advantage-3 .advantage-description { left: 0; top: 9.761905cqw; width: 15.416667cqw; }
+@media (max-width: 720px) {
+  .advantages-screen { aspect-ratio: auto; padding: 64px 6% 54.142857%; display: grid; gap: 30px; }
+  .advantages-heading, .advantage, .advantage-number, .advantage h3, .advantage-description { position: relative; inset: auto; width: auto!important; }
+  .advantages-heading { font-size: 23px; }
+  .advantage { display: grid; gap: 8px; max-width: 100%; }
+  .advantage-number { font-size: 48px; }
+  .advantage h3 { font-size: clamp(26px, 7cqw, 34px); }
+  .advantage-description { font-size: 16px; line-height: 1.4; max-width: 29em; }
+  .advantages-grid { top: -140cqw; }
+  .advantages-branch { width: 100%; height: auto; top: auto; bottom: -6cqw; left: 0; }
+}
+
+/* Видео стартует при входе на экран. Каждая группа текста проявляется
+   лишь после того, как её позиция действительно попала в видимую область. */
+.advantages-static { display: none; }
+.advantages-screen.is-video-unavailable .advantages-bloom { display: none; }
+.advantages-screen.is-video-unavailable .advantages-static { display: block; }
+.advantages-screen.is-motion-ready .advantage:not(.is-text-revealed),
+.advantages-screen.is-motion-ready .advantages-heading:not(.is-text-revealed) { opacity: 0; transform: translateY(12px); }
+.advantages-screen.is-motion-ready:not(.is-revealed) .advantages-bloom { opacity: 0; }
+.advantages-screen.is-motion-ready .advantages-heading.is-text-revealed,
+.advantages-screen.is-motion-ready .advantage.is-text-revealed {
+  opacity: 1; transform: translateY(0); transition: opacity .78s ease, transform .78s cubic-bezier(.22,.61,.36,1);
+  transition-delay: var(--appearance-delay, 0s);
+}
+.advantages-screen.is-motion-ready.is-revealed .advantages-bloom { opacity: 1; transition: opacity .35s ease; }
+.advantage-1 { --appearance-delay: 0s; }
+.advantage-2 { --appearance-delay: .22s; }
+.advantage-3 { --appearance-delay: .44s; }
+@media (prefers-reduced-motion: reduce) {
+  .advantages-bloom { display: none; }
+  .advantages-static { display: block; }
+  .advantages-screen.is-motion-ready .advantage, .advantages-screen.is-motion-ready .advantages-heading {
+    opacity: 1!important; transform: none!important; transition: none!important;
+  }
+}
+
+/* «Для кого» — фрейм Figma 1670:545 (1680 × 1078).
+   В спокойном состоянии видны только цветные завесы и подписи. */
+.audience-screen {
+  position: relative; isolation: isolate; overflow: hidden;
+  container-type: inline-size; width: 100%; aspect-ratio: 1680 / 1078;
+  background: var(--forest-green);
+}
+.audience-heading {
+  position: absolute; width: 1px; height: 1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap; margin: 0;
+}
+.audience-grid {
+  position: absolute; left: 2.976190%; top: -202.5cqw;
+  width: 94.047619%; height: auto; max-width: none; pointer-events: none; opacity: var(--grid-opacity);
+}
+.audience-cards { position: absolute; inset: 0; }
+.audience-card {
+  position: absolute; margin: 0; width: 21.845238%; aspect-ratio: 367 / 512;
+  top: 20.476190cqw; border-radius: 1.190476cqw; overflow: hidden;
+  isolation: isolate; touch-action: pan-y; cursor: default;
+  --caption-left: 3.269755%;
+}
+.audience-card-school { left: 28.75%; }
+.audience-card-student { left: 52.559524%; top: 20.416667cqw; --caption-left: 7.629428%; }
+.audience-card-specialist { left: 75.178571%; top: 20.416667cqw; --caption-left: 6.53951%; }
+.audience-photo, .audience-veil { display: block; position: absolute; inset: 0; pointer-events: none; }
+.audience-photo { overflow: hidden; }
+.audience-photo img { display: block; position: absolute; max-width: none; user-select: none; }
+/* Исходное кадрирование каждого фото из макета Figma. */
+.audience-card-school .audience-photo img { width: 193.63%; height: 173.82%; left: -69.43%; top: -59.94%; }
+.audience-card-student .audience-photo img { width: 108.83%; height: 139.33%; left: -6.96%; top: -7.03%; }
+.audience-card-specialist .audience-photo img { width: 104.31%; height: 100.07%; left: -4.31%; top: -.03%; }
+.audience-veil { z-index: 1; background: #c2e2f1; opacity: 1; transition: opacity .42s ease-in-out; }
+.audience-card figcaption {
+  position: absolute; z-index: 2; top: 79.101563%; left: var(--caption-left); right: 3%;
+  font-family: "Cormorant Garamond", Georgia, serif; font-weight: 700;
+  font-size: 2.380952cqw; line-height: 1.2; color: #1a4b17;
+  transition: color .42s ease-in-out, text-shadow .42s ease-in-out;
+  pointer-events: none;
+}
+.audience-card-specialist figcaption { right: 6.53951%; }
+@media (hover: hover) and (pointer: fine) {
+  .audience-card:hover .audience-veil { opacity: 0; }
+  .audience-card:hover figcaption { color: white; text-shadow: 0 1px 5px #071b10, 0 2px 12px #071b10; }
+}
+.audience-card:focus-visible { outline: 2px solid #c2e2f1; outline-offset: 4px; }
+.audience-card:is(:focus-visible, .is-touch-revealed) .audience-veil { opacity: 0; }
+.audience-card:is(:focus-visible, .is-touch-revealed) figcaption {
+  color: white; text-shadow: 0 1px 5px #071b10, 0 2px 12px #071b10;
+}
+@media (max-width: 720px) {
+  .audience-screen { aspect-ratio: auto; padding: 64px 6% 80px; }
+  .audience-cards { position: relative; display: grid; gap: 20px; justify-items: center; }
+  .audience-card { position: relative; left: auto; top: auto; width: min(100%, 367px); border-radius: 20px; }
+  .audience-card figcaption { font-size: clamp(29px, 8.5cqw, 40px); }
+  .audience-grid { top: 0; height: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .audience-veil, .audience-card figcaption { transition: none; }
+}
