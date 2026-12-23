@@ -126,3 +126,29 @@
   .closing-links { grid-template-columns: 1fr; gap: 28px; }
   .closing-socials, .closing-nav { grid-column: 1; padding-left: 0; }
 }
+
+/* Согласие на обработку данных: обязательная отметка под полем почты. */
+.closing-consent { margin-top: 13px; font-size: clamp(13px, 1.05cqw, 16px); line-height: 1.42; color: #D9EBF4; }
+.closing-consent-label { display: flex; align-items: flex-start; gap: 10px; cursor: pointer; }
+.closing-consent-label input {
+  flex: none; appearance: none; width: 20px; height: 20px; margin: 0;
+  display: grid; place-content: center; border: 1px solid #D9EBF4;
+  border-radius: 5px; background: transparent; cursor: pointer;
+}
+.closing-consent-label input::before {
+  content: ""; width: 10px; height: 6px; border-left: 2px solid #071B10;
+  border-bottom: 2px solid #071B10; transform: translateY(-1px) rotate(-45deg);
+  opacity: 0;
+}
+.closing-consent-label input:checked { background: #C3E2F3; border-color: #C3E2F3; }
+.closing-consent-label input:checked::before { opacity: 1; }
+.closing-consent a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.closing-privacy-link { display: inline-block; margin: 6px 0 0 30px; font-size: .92em; }
+.closing-consent a:focus-visible, .closing-consent-label input:focus-visible { outline: 2px solid #C3E2F3; outline-offset: 3px; }
+.closing-field button:disabled { background: #506C63; color: #fff; cursor: not-allowed; }
+.closing-consent-label input:disabled { cursor: wait; }
+@media (max-width: 520px) {
+  .closing-consent { font-size: 13px; }
+  .closing-consent-label input { width: 22px; height: 22px; }
+  .closing-privacy-link { margin-left: 32px; }
+}

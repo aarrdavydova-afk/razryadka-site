@@ -10,12 +10,12 @@
   <link rel="stylesheet" href="motion.css">
   <link rel="stylesheet" href="layout.css">
   <link rel="stylesheet" href="faq.css">
-  <link rel="stylesheet" href="closing.css">
+  <link rel="stylesheet" href="closing.css?v=29">
   <script src="script.js" defer></script>
   <script src="about.js" defer></script>
   <script src="motion.js" defer></script>
   <script src="faq.js" defer></script>
-  <script src="closing-v28.js" defer></script>
+  <script src="closing-v29.js" defer></script>
 <!-- Yandex.Metrika counter -->
 <script>
 (function(m,e,t,r,i,k,a){
@@ -248,7 +248,15 @@ ym(115263396,'init',{ssr:true,webvisor:true,clickmap:true,referrer:document.refe
               <div class="closing-field">
                 <label class="closing-sr-only" for="closing-email">Электронная почта</label>
                 <input class="ym-disable-keys" id="closing-email" name="email" type="email" autocomplete="email" placeholder="Введите почту" required>
-                <button type="submit">Отправить <span aria-hidden="true">→</span></button>
+                <button type="submit" disabled>Отправить <span aria-hidden="true">→</span></button>
+              </div>
+              <div class="closing-consent">
+                <label class="closing-consent-label" for="closing-consent">
+                  <input id="closing-consent" type="checkbox" name="personal_data_consent" value="accepted" required>
+                  <span>Я даю <a href="consent.html" target="_blank" rel="noopener">согласие на обработку персональных данных</a></span>
+                </label>
+                <a class="closing-privacy-link" href="privacy.html" target="_blank" rel="noopener">Политика обработки персональных данных</a>
+                <input type="hidden" name="consent_version" value="2026-12-23">
               </div>
               <p class="closing-status" role="status" aria-live="polite"></p>
             </form>

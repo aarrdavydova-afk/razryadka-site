@@ -1,0 +1,16 @@
+@font-face { font-family: Golos; src: url("assets/fonts/GolosText_400Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: Cormorant; src: url("assets/fonts/CormorantGaramond_700Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
+* { box-sizing: border-box; }
+html { background: #071B10; color: #D9EBF4; color-scheme: dark; }
+body { margin: 0; font: 400 17px/1.65 Golos, Arial, sans-serif; }
+.legal-shell { width: min(100% - 48px, 880px); margin: 0 auto; padding: 48px 0 80px; }
+.legal-nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; padding-bottom: 22px; border-bottom: 1px solid #D9EBF44D; }
+a { color: #C3E2F3; text-underline-offset: 4px; overflow-wrap: anywhere; }
+a:focus-visible { outline: 2px solid #C3E2F3; outline-offset: 4px; }
+h1, h2 { font-family: Cormorant, Georgia, serif; font-weight: 700; line-height: 1.05; }
+h1 { font-size: clamp(40px, 6vw, 72px); margin: 42px 0 20px; }
+h2 { font-size: clamp(27px, 3.5vw, 38px); margin: 32px 0 10px; }
+p { margin: 0 0 14px; }
+.legal-date { font-size: 14px; opacity: .8; }
+.legal-footer { border-top: 1px solid #D9EBF44D; margin-top: 36px; padding-top: 20px; }
+@media (max-width: 520px) { .legal-shell { width: calc(100% - 36px); padding: 26px 0 48px; } body { font-size: 15px; } }
