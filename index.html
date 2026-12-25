@@ -5,17 +5,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#071B10">
   <title>Разрядка</title>
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="about.css">
-  <link rel="stylesheet" href="motion.css">
-  <link rel="stylesheet" href="layout.css">
-  <link rel="stylesheet" href="faq.css">
-  <link rel="stylesheet" href="closing.css?v=29">
-  <script src="script.js" defer></script>
-  <script src="about.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=50">
+  <link rel="stylesheet" href="about.css?v=37">
+  <link rel="stylesheet" href="motion.css?v=31">
+  <link rel="stylesheet" href="layout.css?v=41">
+  <link rel="stylesheet" href="faq.css?v=46">
+  <link rel="stylesheet" href="closing.css?v=39">
+  <link rel="stylesheet" href="mobile-motion.css?v=51">
+  <link rel="stylesheet" href="mobile-forest.css?v=51">
+  <link rel="stylesheet" href="mobile-sections.css?v=51">
+  <link rel="stylesheet" href="mobile-polish.css?v=52">
+  <link rel="stylesheet" href="mobile-grid.css?v=57">
+  <link rel="preload" href="assets/advantages-bloom-phone-v52.webp" as="image" media="(max-width: 720px)">
+  <script src="script.js?v=54" defer></script>
+  <script src="about.js?v=37" defer></script>
   <script src="motion.js" defer></script>
   <script src="faq.js" defer></script>
   <script src="closing-v29.js" defer></script>
+  <script src="mobile-motion.js?v=50" defer></script>
 <!-- Yandex.Metrika counter -->
 <script>
 (function(m,e,t,r,i,k,a){
@@ -34,10 +41,29 @@ ym(115263396,'init',{ssr:true,webvisor:true,clickmap:true,referrer:document.refe
     <section class="forest-scroll" id="forest" aria-label="Разрядка — первый экран">
       <div class="forest-stage">
         <div class="forest-world" aria-hidden="true">
-          <img class="forest-layer layer-bg" src="assets/deers_background.png" alt="" width="1200" height="643" draggable="false">
-          <img class="forest-layer layer-ground" src="assets/deers_layer_1.png" alt="" width="1200" height="336" draggable="false">
-          <img class="forest-layer layer-tree" src="assets/deers_layer_2.png" alt="" width="1200" height="600" draggable="false">
-          <img class="forest-layer layer-front" src="assets/deers_layer_3.png" alt="" width="1200" height="538" draggable="false">
+          <picture class="forest-desktop-picture">
+            <source media="(min-width: 721px)" srcset="assets/deers_background.png?v=34">
+            <img class="forest-layer layer-bg" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="" width="1200" height="643" draggable="false">
+          </picture>
+          <picture class="forest-desktop-picture">
+            <source media="(min-width: 721px)" srcset="assets/deers_layer_1.png?v=34">
+            <img class="forest-layer layer-ground" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="" width="1200" height="336" draggable="false">
+          </picture>
+          <picture class="forest-desktop-picture">
+            <source media="(min-width: 721px)" srcset="assets/deers_layer_2.png?v=34">
+            <img class="forest-layer layer-tree" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="" width="1200" height="600" draggable="false">
+          </picture>
+          <picture class="forest-desktop-picture">
+            <source media="(min-width: 721px)" srcset="assets/deers_layer_3.png?v=34">
+            <img class="forest-layer layer-front" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="" width="1200" height="538" draggable="false">
+          </picture>
+        </div>
+        <div class="mobile-forest-world" aria-hidden="true">
+          <div class="mobile-forest-layer mobile-forest-bg"></div>
+          <div class="mobile-forest-layer mobile-forest-middle"></div>
+          <div class="mobile-forest-layer mobile-forest-front"></div>
+          <div class="mobile-forest-layer mobile-forest-poster"></div>
+          <div class="mobile-forest-sparks"></div>
         </div>
         <div class="forest-interface">
           <nav class="menu" aria-label="Разделы лендинга">
@@ -47,8 +73,10 @@ ym(115263396,'init',{ssr:true,webvisor:true,clickmap:true,referrer:document.refe
             <a href="#audience">Для кого</a>
             <a href="#faq">Вопросы</a>
           </nav>
-          <h1>ОСТАВЬ ТРЕВОГУ<br>И СТРЕСС ПОЗАДИ</h1>
-          <p class="intro">Разрядка – приложение для борьбы с тревогой и стрессом</p>
+          <div class="forest-copy">
+            <h1>ОСТАВЬ ТРЕВОГУ<br>И СТРЕСС ПОЗАДИ</h1>
+            <p class="intro">Разрядка – приложение<br class="mobile-intro-break"> для борьбы с тревогой<br class="mobile-intro-break"> и стрессом</p>
+          </div>
           <a class="learn-more" href="#next">Узнать больше →</a>
         </div>
         <div class="forest-fade" aria-hidden="true"></div>
@@ -62,11 +90,10 @@ ym(115263396,'init',{ssr:true,webvisor:true,clickmap:true,referrer:document.refe
         <h2 class="problem-heading problem-heading-second" data-node-id="1609:399">A ТРЕВОЖНЫЕ МЫСЛИ<br>НЕ ДАЮТ ПОКОЯ</h2>
         <div class="problem-description" data-node-id="1609:400">
           <p>Когда напряжение в организме зашкаливает, начинаются проблемы с концентрацией, тревожные мысли, которые негативно влияют на все аспекты жизни: работа, учеба, отдых.</p>
-          <p>Ты не можешь соредоточиться в нужные моменты, а когда надо отдохнуть не можешь не думать о делах</p>
+          <p>Ты не можешь <span class="desktop-section-copy">соредоточиться</span><span class="mobile-section-copy">сосредоточиться</span><br class="mobile-section-break"> в нужные моменты, а когда надо<br class="mobile-section-break"> отдохнуть не можешь не думать<br class="mobile-section-break"> о делах</p>
         </div>
-        <video class="problem-flower" data-node-id="1594:315" poster="assets/flower-poster.png" width="704" height="560" muted playsinline preload="auto" aria-label="Цветок постепенно увядает">
-          <source src="assets/flower-wilt.webm" type="video/webm">
-          <source src="assets/flower-wilt.mp4" type="video/mp4">
+        <video class="problem-flower" data-node-id="1594:315" poster="assets/flower-poster-v50.png" width="704" height="560" muted playsinline webkit-playsinline preload="auto" aria-label="Цветок постепенно увядает">
+          <source src="assets/flower-wilt-v50.mp4" type="video/mp4">
         </video>
         <img class="problem-grid problem-grid-primary" src="assets/problem-grid-333.svg" alt="" aria-hidden="true" data-node-id="1609:402" width="1581" height="6661">
         <img class="problem-grid problem-grid-secondary" src="assets/problem-grid-334.svg" alt="" aria-hidden="true" data-node-id="1609:403" width="1581" height="6661">
@@ -78,12 +105,12 @@ ym(115263396,'init',{ssr:true,webvisor:true,clickmap:true,referrer:document.refe
       <div class="about-pin">
     <section class="about-screen" id="about-panel" aria-labelledby="about-heading" data-node-id="1698:880">
       <h2 class="about-heading" id="about-heading">О НАС</h2>
-      <p class="about-intro">Разрядка – проект для помощи<br class="about-desktop-break"> с тревогой и стрессом благодаря быстрым практикам<br class="about-desktop-break"> и персонализации.</p>
-      <p class="about-personal">Приложение запоминает, что помогло именно вам, и предлагает больше подобных упражнений</p>
+      <p class="about-intro">Разрядка – проект для&nbsp;помощи<br class="about-desktop-break"> с&nbsp;тревогой и&nbsp;стрессом благодаря&nbsp;быстрым практикам<br class="about-desktop-break"> и&nbsp;персонализации.</p>
+      <p class="about-personal">Приложение запоминает, что&nbsp;помогло именно вам, и&nbsp;предлагает больше подобных&nbsp;упражнений</p>
       <div class="about-deck" aria-label="Примеры карточек практик в приложении">
         <figure class="about-practice about-practice-0" aria-label="Верни фокус">
           <div class="about-card-content">
-            <img class="about-card-art" src="assets/practice/Practice-0.svg" width="368" height="520" alt="Верни фокус — найди пять предметов, четыре вещи, три звука, два запаха и один вкус" draggable="false">
+            <img class="about-card-art" src="assets/practice/Practice-0.svg?v=37" width="368" height="520" alt="Верни фокус — найди пять предметов, четыре вещи, три звука, два запаха и один вкус" draggable="false">
             <div class="about-votes" role="group" aria-label="Помогла ли практика «Верни фокус»?">
               <button class="about-vote about-vote-yes" type="button" aria-label="Да, помогла" aria-pressed="false"></button>
               <button class="about-vote about-vote-no" type="button" aria-label="Нет, не помогла" aria-pressed="false"></button>
@@ -93,9 +120,35 @@ ym(115263396,'init',{ssr:true,webvisor:true,clickmap:true,referrer:document.refe
         </figure>
         <figure class="about-practice about-practice-1" aria-label="Замедли дыхание">
           <div class="about-card-content">
-            <img class="about-card-art" src="assets/practice/Practice-1-base.svg" width="368" height="520" alt="Замедли дыхание — четыре секунды вдох, шесть секунд выдох" draggable="false">
-            <img class="about-breath-image" src="assets/practice/Practice-1-breath.svg" width="368" height="520" alt="" aria-hidden="true" draggable="false">
-            <button type="button" class="about-breath-toggle" aria-label="Приостановить или продолжить дыхательную анимацию" aria-pressed="false"></button>
+            <img class="about-card-art" src="assets/practice/Practice-1-base.svg?v=42" width="368" height="520" alt="Замедли дыхание — четыре секунды вдох, шесть секунд выдох" draggable="false">
+            <svg xmlns="http://www.w3.org/2000/svg" width="368" height="520" viewBox="0 0 368 520" fill="none" class="about-breath-image" aria-hidden="true" focusable="false"><g class="about-breath-circles"><g opacity="0.08" filter="url(#filter0_f_1700_999)" class="about-breath-ring">
+<path d="M184 373C246.408 373 297 322.408 297 260C297 197.592 246.408 147 184 147C121.592 147 71 197.592 71 260C71 322.408 121.592 373 184 373Z" fill="#174B34"/>
+</g>
+<g opacity="0.14" filter="url(#filter1_f_1700_999)" class="about-breath-ring">
+<path d="M184 350C233.706 350 274 309.706 274 260C274 210.294 233.706 170 184 170C134.294 170 94 210.294 94 260C94 309.706 134.294 350 184 350Z" fill="#174B34"/>
+</g>
+<g opacity="0.23" filter="url(#filter2_f_1700_999)" class="about-breath-ring">
+<path d="M184 328C221.555 328 252 297.555 252 260C252 222.445 221.555 192 184 192C146.445 192 116 222.445 116 260C116 297.555 146.445 328 184 328Z" fill="#174B34"/>
+</g>
+<path d="M184 306C209.405 306 230 285.405 230 260C230 234.595 209.405 214 184 214C158.595 214 138 234.595 138 260C138 285.405 158.595 306 184 306Z" fill="#174B34"/>
+</g><path d="M157.512 269.47V265.442H158.937C159.178 264.961 159.374 264.372 159.526 263.675C159.691 262.966 159.817 262.199 159.906 261.376C160.007 260.54 160.077 259.698 160.115 258.849C160.153 257.988 160.172 257.158 160.172 256.36V253.7H168.817V265.442H170.432V269.47H168.722V267H159.222V269.47H157.512ZM160.837 265.442H167.031V255.258H161.92V256.74C161.92 258.665 161.831 260.331 161.654 261.737C161.489 263.143 161.217 264.378 160.837 265.442ZM172.531 267V256.93H174.203V260.73H176.236C177.502 260.73 178.433 261.009 179.029 261.566C179.637 262.123 179.941 262.896 179.941 263.884C179.941 264.517 179.808 265.068 179.542 265.537C179.276 266.006 178.87 266.367 178.326 266.62C177.781 266.873 177.084 267 176.236 267H172.531ZM174.203 265.518H176.141C176.926 265.518 177.477 265.379 177.794 265.1C178.11 264.821 178.269 264.41 178.269 263.865C178.269 263.32 178.11 262.909 177.794 262.63C177.477 262.351 176.926 262.212 176.141 262.212H174.203V265.518ZM181.499 267V256.93H183.171V267H181.499ZM186.41 267V256.93H188.082V265.518H191.749V256.93H193.421V265.518H197.088V256.93H198.76V267H186.41ZM201.791 267V256.93H203.463V264.53L208.669 256.93H210.341V267H208.669V259.4L203.463 267H201.791Z" fill="#F8FAE9"/>
+<defs><filter id="filter0_f_1700_999" x="64.2" y="140.2" width="239.6" height="239.6" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="3.4" result="effect1_foregroundBlur_1700_999"/>
+</filter>
+<filter id="filter1_f_1700_999" x="90" y="166" width="188" height="188" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="2" result="effect1_foregroundBlur_1700_999"/>
+</filter>
+<filter id="filter2_f_1700_999" x="112" y="188" width="144" height="144" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="2" result="effect1_foregroundBlur_1700_999"/>
+</filter>
+</defs></svg>
+            <button type="button" class="about-breath-toggle" aria-label="Начать дыхательное упражнение: вдох 4 секунды, выдох 6 секунд"></button>
             <div class="about-votes" role="group" aria-label="Помогла ли практика «Замедли дыхание»?">
               <button class="about-vote about-vote-yes" type="button" aria-label="Да, помогла" aria-pressed="false"></button>
               <button class="about-vote about-vote-no" type="button" aria-label="Нет, не помогла" aria-pressed="false"></button>
@@ -105,7 +158,7 @@ ym(115263396,'init',{ssr:true,webvisor:true,clickmap:true,referrer:document.refe
         </figure>
         <figure class="about-practice about-practice-2" aria-label="Освободи голову">
           <div class="about-card-content">
-            <img class="about-card-art" src="assets/practice/Practice-2-live.svg" width="368" height="520" alt="Освободи голову — запиши мысли" draggable="false">
+            <img class="about-card-art" src="assets/practice/Practice-2-live.svg?v=30" width="368" height="520" alt="Освободи голову — запиши мысли" draggable="false">
             <input class="ym-disable-keys about-answer about-answer-1" type="text" aria-label="Что меня беспокоит?" placeholder="Всё, что приходит в голову…" autocomplete="off">
             <input class="ym-disable-keys about-answer about-answer-2" type="text" aria-label="На что я могу повлиять?" placeholder="То, что зависит от меня…" autocomplete="off">
             <input class="ym-disable-keys about-answer about-answer-3" type="text" aria-label="Какой шаг могу сделать?" placeholder="Даже самый маленький шаг…" autocomplete="off">
@@ -124,27 +177,28 @@ ym(115263396,'init',{ssr:true,webvisor:true,clickmap:true,referrer:document.refe
     <div class="advantages-stage">
       <span class="advantages-anchor" id="advantages" aria-hidden="true"></span>
     <section class="advantages-screen" id="advantages-panel" aria-labelledby="advantages-heading" data-node-id="1656:515">
-      <video class="advantages-branch advantages-bloom" poster="assets/advantages-start.png" width="720" height="544" muted playsinline preload="auto" aria-hidden="true" data-node-id="1678:588">
-        <source src="assets/advantages-bloom.webm" type="video/webm">
-        <source src="assets/advantages-bloom.mp4" type="video/mp4">
+      <video class="advantages-branch advantages-bloom" poster="assets/advantages-start.png" width="1440" height="1088" muted playsinline preload="auto" aria-hidden="true" data-node-id="1678:588">
+        <source src="assets/advantages-bloom.webm?v=38" type="video/webm">
+        <source src="assets/advantages-bloom.mp4?v=38" type="video/mp4">
       </video>
+      <img class="advantages-branch advantages-bloom-phone" data-poster="assets/advantages-start-phone-v52.png" data-animation="assets/advantages-bloom-phone-v52.webp" alt="" aria-hidden="true" width="720" height="544">
       <img class="advantages-branch advantages-static" src="assets/advantages-final.png" alt="" aria-hidden="true" width="720" height="544">
       <img class="advantages-grid" src="assets/advantages-grid.svg" alt="" aria-hidden="true" width="1581" height="6661" data-node-id="1656:517">
       <h2 class="advantages-heading" id="advantages-heading" data-node-id="1656:516">ПРЕИМУЩЕСТВА</h2>
       <article class="advantage advantage-1">
         <p class="advantage-number" data-node-id="1656:522" aria-hidden="true">01</p>
-        <h3 data-node-id="1656:523">Быстрые практики</h3>
+        <h3 data-node-id="1656:523"><span class="desktop-section-copy">Быстрые практики</span><span class="mobile-section-copy">2–5 минут</span></h3>
         <p class="advantage-description" data-node-id="1656:524">Короткая практика помещается в рабочий перерыв или паузу между парами.</p>
       </article>
       <article class="advantage advantage-2">
         <p class="advantage-number" data-node-id="1656:520" aria-hidden="true">02</p>
         <h3 data-node-id="1656:518">Персонализация</h3>
-        <p class="advantage-description" data-node-id="1656:525">Приложение запомнит, что помогает именно вам и будет подбирать подходящие упражнения</p>
+        <p class="advantage-description" data-node-id="1656:525">Приложение запомнит,<br class="mobile-section-break"> что помогает именно вам<br class="mobile-section-break"> и будет подбирать подходящие<br class="mobile-section-break"> упражнения</p>
       </article>
       <article class="advantage advantage-3">
         <p class="advantage-number" data-node-id="1656:521" aria-hidden="true">03</p>
         <h3 data-node-id="1656:519">Без подготовки</h3>
-        <p class="advantage-description" data-node-id="1656:526">Возможность снимать<br>тревогу и стресс<br>в любом месте</p>
+        <p class="advantage-description" data-node-id="1656:526">Возможность снимать<br> тревогу и стресс<br> в любом месте</p>
       </article>
     </section>
     </div>
@@ -158,7 +212,7 @@ ym(115263396,'init',{ssr:true,webvisor:true,clickmap:true,referrer:document.refe
             <img src="assets/audience-school.jpg" alt="" width="736" height="918" draggable="false">
           </span>
           <span class="audience-veil" data-node-id="1670:556" aria-hidden="true"></span>
-          <figcaption data-node-id="1670:564">Для школьников</figcaption>
+          <figcaption data-node-id="1670:564">Для молодых специалистов</figcaption>
         </figure>
         <figure class="audience-card audience-card-student" tabindex="0">
           <span class="audience-photo" data-node-id="1594:375">
@@ -172,7 +226,7 @@ ym(115263396,'init',{ssr:true,webvisor:true,clickmap:true,referrer:document.refe
             <img src="assets/audience-specialist.jpg" alt="" width="736" height="981" draggable="false">
           </span>
           <span class="audience-veil" data-node-id="1670:559" aria-hidden="true"></span>
-          <figcaption data-node-id="1671:570">Для молодых специалистов</figcaption>
+          <figcaption data-node-id="1671:570">Для школьников</figcaption>
         </figure>
       </div>
     </section>
@@ -262,14 +316,6 @@ ym(115263396,'init',{ssr:true,webvisor:true,clickmap:true,referrer:document.refe
             </form>
           </div>
           <div class="closing-links">
-            <div class="closing-socials">
-              <h3>Подпишись на нас</h3>
-              <ul>
-                <li><span data-social="dzen" aria-disabled="true">Дзен</span></li>
-                <li><span data-social="vc" aria-disabled="true">VC</span></li>
-                <li><span data-social="telegram" aria-disabled="true">Телеграм</span></li>
-              </ul>
-            </div>
             <nav class="closing-nav" aria-label="Навигация в подвале">
               <h3>Навигация</h3>
               <ul>
@@ -280,6 +326,14 @@ ym(115263396,'init',{ssr:true,webvisor:true,clickmap:true,referrer:document.refe
                 <li><a href="#faq">Вопросы</a></li>
               </ul>
             </nav>
+            <div class="closing-socials">
+              <h3>Подпишись<span class="closing-socials-suffix"> на нас</span></h3>
+              <ul>
+                <li><a data-social="dzen" href="https://dzen.ru/id/6adb45c4769daa5de2973bf6" target="_blank" rel="noopener">Дзен</a></li>
+                <li><a data-social="vc" href="https://vc.ru/id6217982" target="_blank" rel="noopener">VC</a></li>
+                <li><a data-social="telegram" href="https://t.me/razryadkaa" target="_blank" rel="noopener">Телеграм</a></li>
+              </ul>
+            </div>
           </div>
         </footer>
       </div>

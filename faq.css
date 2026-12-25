@@ -16,6 +16,19 @@
   background: var(--faq-bg);
   color: var(--faq-text);
 }
+/* На голубом экране та же сетка из пяти вертикалей, что на
+   соседних секциях; используется общая прозрачность сетки. */
+@media (min-width: 851px) {
+  .faq-screen::before {
+    content: "";
+    position: absolute;
+    inset: 0 2.976190476%;
+    background: url("assets/problem-grid-333.svg") center / 100% 100% no-repeat;
+    opacity: var(--grid-opacity);
+    z-index: -1;
+    pointer-events: none;
+  }
+}
 .faq-heading {
   position: absolute;
   left: var(--layout-edge);

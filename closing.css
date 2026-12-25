@@ -61,8 +61,8 @@
 .closing-status { position: absolute; left: 0; top: 100%; margin: 7px 0 0; font-size: 15px; line-height: 1.3; color: #C3E2F3; }
 .closing-status:empty { display: none; }
 .closing-links { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0; }
-.closing-socials { grid-column: 1 / 7; }
-.closing-nav { grid-column: 9 / 13; }
+.closing-nav { grid-column: 1 / 7; }
+.closing-socials { grid-column: 9 / 13; }
 .closing-links h3 { margin: 0 0 4px; font: 700 clamp(26px, 2.4cqw, 42px)/1.12 "Cormorant Garamond", Georgia, serif; }
 .closing-links ul { list-style: none; margin: 0; padding: 0; }
 .closing-links li { font-size: clamp(16px, 1.45cqw, 24px); line-height: 1.26; }
@@ -114,8 +114,8 @@
   .closing-main h2 { font-size: clamp(36px, 6.2cqw, 64px); }
   .closing-desktop-break { display: none; }
   .closing-status { position: static; }
-  .closing-socials { grid-column: 1 / 7; }
-  .closing-nav { grid-column: 7 / 13; padding-left: 14px; }
+  .closing-nav { grid-column: 1 / 7; }
+  .closing-socials { grid-column: 7 / 13; padding-left: 14px; }
 }
 @media (max-width: 520px) {
   .footer-flow { --closing-edge: 14px; }

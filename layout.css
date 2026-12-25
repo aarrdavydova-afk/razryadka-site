@@ -45,13 +45,15 @@
   }
   .problem-heading-second {
     left: var(--layout-edge);
-    top: calc(var(--layout-edge) + 2.2 * var(--layout-row));
+    /* Продолжаем межстрочный ритм первых двух строк заголовка. */
+    top: calc(var(--layout-edge) + var(--layout-row) + 9.370834cqw);
+    top: calc(var(--layout-edge) + var(--layout-row) + 2lh);
     width: calc(7 * var(--layout-col));
   }
   .problem-description {
     left: calc(var(--layout-edge) + 3 * var(--layout-col));
     top: calc(var(--layout-edge) + 3.75 * var(--layout-row));
-    width: calc(3.25 * var(--layout-col));
+    width: calc(4.08 * var(--layout-col));
   }
 
   .advantage { width: calc(3 * var(--layout-col)); }
@@ -95,6 +97,7 @@
 }
 @media (max-width: 720px) {
   .problem-frame { justify-content: flex-start; }
+  .problem-frame .problem-heading-second { margin-top: -30px; }
   .problem-label, .advantages-heading, .audience-heading { font-size: 23px; }
   .about-screen { padding-top: 64px; }
   .audience-heading { position: relative; margin-bottom: 32px; white-space: normal; }

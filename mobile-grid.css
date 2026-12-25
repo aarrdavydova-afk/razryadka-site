@@ -1,0 +1,217 @@
+/* v57 — одна мобильная сетка для всего лендинга.
+   12 колонок, пять видимых вертикалей через каждые три колонки.
+   Правила не затрагивают ноутбук. */
+@media (max-width: 720px) {
+  :root {
+    --phone-edge: 2.976190476vw;
+    --phone-step: 7.837301587vw;
+    --phone-heading: 23px;
+    --phone-display: clamp(23px, 7.18vw, 28px);
+    --phone-subheading: 20px;
+    --phone-body: 18px;
+  }
+  /* Один SVG и одни координаты для всех фоновых направляющих.
+     На голубом фоне используется тёмная версия той же сетки. */
+  .audience-screen .audience-grid { left: var(--phone-edge); width: calc(100% - 2 * var(--phone-edge)); }
+  .problem-frame::before, .advantages-screen::before,
+  .about-screen::before, .faq-screen::before {
+    inset: 0 var(--phone-edge);
+  }
+
+  /* Первый экран: пояснение начинает вторую видимую колонку. */
+  .forest-interface .forest-copy { left: var(--phone-edge); right: var(--phone-edge); top: 33.5%; }
+  .forest-interface h1 { font-size: var(--phone-display); }
+  .forest-interface .intro {
+    margin-left: 25%;
+    width: 75%;
+    font-size: var(--phone-body);
+    font-family: "Golos Text Problem", Arial, sans-serif;
+  }
+  .forest-interface .menu {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    left: var(--phone-edge);
+    right: var(--phone-edge);
+    max-width: 300px;
+    top: clamp(24px, 6vh, 48px);
+    gap: 6px;
+  }
+  .forest-interface .menu a {
+    font-size: 13px;
+    height: 34px;
+    flex: 0 0 auto;
+    padding-inline: 10px;
+  }
+  .forest-interface .learn-more {
+    left: var(--phone-edge);
+    top: 83.5%;
+    font-size: 15px;
+    min-height: 38px;
+    padding: 6px 9px;
+  }
+
+  /* Названия разделов стоят прямо на первой вертикали. */
+  .next-screen .problem-frame .problem-label,
+  .advantages-screen .advantages-heading,
+  .about-screen .about-heading,
+  .audience-screen .audience-heading,
+  .faq-screen .faq-heading {
+    font: 700 var(--phone-heading)/1.2 "Cormorant Garamond", Georgia, serif;
+    letter-spacing: 0;
+  }
+  .next-screen .problem-frame {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    padding: 48px var(--phone-edge) 16px;
+    gap: 0;
+  }
+  .next-screen .problem-frame .problem-label {
+    position: relative; inset: auto;
+    margin: 0 0 clamp(44px, 7svh, 56px);
+  }
+  .next-screen .problem-frame .problem-heading {
+    position: relative; inset: auto; align-self: flex-start;
+    width: 100%; margin: 0;
+    font: 700 var(--phone-display)/1.2 "Cormorant Garamond", Georgia, serif;
+    overflow-wrap: anywhere;
+  }
+  .next-screen .problem-frame .problem-description {
+    position: relative; inset: auto; align-self: flex-start;
+    width: 100%; max-width: 100%;
+    margin: clamp(16px, 3svh, 24px) 0 0;
+    font: 400 var(--phone-body)/1.28 "Golos Text Problem", Arial, sans-serif;
+  }
+  .next-screen .problem-frame .problem-description .mobile-section-break { display: none; }
+
+  .about-screen { padding-inline: var(--phone-edge); }
+  .about-screen::before { display: none; }
+  .about-screen .about-intro, .about-screen .about-personal {
+    max-width: none; font: 400 var(--phone-body)/1.28 "Golos Text Problem", Arial, sans-serif;
+  }
+  .about-screen .about-deck { justify-items: start; }
+
+  /* 01 и 02 — от первой направляющей до четвёртой,
+     03 — от центральной до правой. Естественная высота блоков
+     позволяет одинаковому основному кеглю не создавать наложений. */
+  .advantages-screen {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-rows: repeat(4, auto);
+    align-content: start;
+    gap: 28px 0;
+    padding: 64px var(--phone-edge) max(240px, 66vw);
+    min-height: max(100svh, 216.410256vw);
+  }
+  .has-mobile-panel-motion .advantages-screen { min-height: max(var(--mobile-view, 100svh), 216.410256vw); }
+  .advantages-screen .advantages-heading {
+    position: relative; inset: auto; grid-column: 1 / -1; grid-row: 1;
+    margin: 0;
+  }
+  .advantages-screen .advantage {
+    position: relative; inset: auto;
+    width: 100% !important; min-width: 0;
+    display: block; margin: 0;
+  }
+  .advantages-screen .advantage-1 { grid-column: 1 / 4; grid-row: 2; }
+  .advantages-screen .advantage-2 { grid-column: 1 / 4; grid-row: 3; }
+  .advantages-screen .advantage-3 { grid-column: 3 / 5; grid-row: 4; }
+  .advantages-screen .advantage-number,
+  .advantages-screen .advantage-3 .advantage-number {
+    position: relative; inset: auto; margin: 0 0 8px;
+    font: 700 36px/1 "Cormorant Garamond", Georgia, serif;
+  }
+  .advantages-screen .advantage h3, .advantages-screen .advantage-3 h3 {
+    position: relative; inset: auto; margin: 0 0 8px;
+    font: 700 var(--phone-subheading)/1.15 "Cormorant Garamond", Georgia, serif;
+    overflow-wrap: anywhere;
+  }
+  .advantages-screen .advantage .advantage-description {
+    position: relative; inset: auto; margin: 0; width: 100% !important;
+    max-width: none;
+    font: 400 var(--phone-body)/1.28 "Golos Text Problem", Arial, sans-serif;
+    overflow-wrap: break-word;
+  }
+  .advantages-screen .advantage-description br { display: none; }
+  .advantages-screen .advantages-branch {
+    position: absolute; grid-row: 4; grid-column: 1 / -1;
+    left: calc(-1 * var(--phone-edge)); top: 112px; bottom: auto;
+    width: 100vw; height: auto;
+    /* Цветы чуть крупнее внутри существующего кадра: его размеры,
+       область отрисовки и длина секции не увеличиваются. */
+    transform: scale(1.12);
+    transform-origin: center;
+    clip-path: inset(5.357143%);
+
+  }
+
+  .advantages-screen .advantage-1 { --appearance-delay: 0s; }
+  .advantages-screen .advantage-2 { --appearance-delay: .08s; }
+  .advantages-screen .advantage-3 { --appearance-delay: .12s; }
+  .advantages-screen.is-motion-ready .advantage.is-text-revealed {
+    transition-duration: .5s, .5s;
+  }
+
+  .audience-screen { padding-inline: var(--phone-edge); }
+  .audience-screen .audience-cards { justify-items: start; }
+  .audience-screen .audience-card { width: min(100%, 367px); }
+  /* Фото проявляются автоматически по видимости, без зависимости
+     от касания или "залипшего" :hover на сенсорном Safari. */
+  .audience-screen .audience-card:not(.is-scroll-revealed) .audience-veil { opacity: 1; }
+  .audience-screen .audience-card:not(.is-scroll-revealed) figcaption { color: #1a4b17; text-shadow: none; }
+  .audience-screen .audience-card.is-scroll-revealed .audience-veil { opacity: 0; }
+  .audience-screen .audience-card.is-scroll-revealed figcaption {
+    color: white; text-shadow: 0 1px 5px #071b10, 0 2px 12px #071b10;
+  }
+
+  .faq-screen .faq-heading { margin-inline: var(--phone-edge); }
+  .faq-screen .faq-content { margin-inline: var(--phone-edge); }
+  .faq-screen .faq-question, .faq-screen .faq-answer {
+    width: 100%; max-width: none; font-size: var(--phone-body);
+  }
+  /* Финальная панель остаётся отдельной карточкой: её край на первой
+     линии, содержимое на следующей (невидимой) из 12 колонок. */
+  .footer-flow { --closing-edge: var(--phone-edge); }
+  .footer-flow .closing-panel {
+    padding-inline: var(--phone-step);
+    padding-top: 56px;
+    gap: 36px;
+    background-image: none;
+  }
+  .closing-panel .closing-main h2 { font-size: var(--phone-display); }
+  .closing-panel .closing-intro, .closing-panel .closing-links li,
+  .closing-panel .closing-field input, .closing-panel .closing-field button { font-size: var(--phone-body); }
+  .closing-panel .closing-links h3 {
+    font-size: clamp(24px, 6.5vw, 28px);
+    line-height: 1.12;
+    min-height: 0;
+    margin-bottom: 8px;
+  }
+  .closing-panel .closing-socials-suffix { display: none; }
+  .closing-panel .closing-links {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 12px;
+    align-items: start;
+  }
+  .closing-panel .closing-nav { grid-column: 1; min-width: 0; }
+  .closing-panel .closing-socials { grid-column: 2; padding-left: 0; min-width: 0; }
+  .closing-panel .closing-links li {
+    font-size: clamp(15px, 4.45vw, 18px);
+    overflow-wrap: anywhere;
+  }
+  .closing-panel .closing-field button { padding-inline: 10px; }
+  .closing-panel .closing-field input { min-width: 100px; }
+}
+@media (max-width: 720px) and (max-height: 650px) {
+  .forest-interface .forest-copy { top: 30.5%; }
+  .forest-interface .learn-more { top: 84%; }
+}
+@media (max-width: 720px) and (max-height: 480px) {
+  .forest-interface .menu { top: 20px; }
+  .forest-interface .forest-copy { top: max(100px, 16%); }
+  .forest-interface .learn-more { top: auto; bottom: 4%; }
+  .forest-interface h1 { font-size: min(var(--phone-display), 6.5vh); }
+  .forest-interface .intro { font-size: min(var(--phone-body), 4.1vh); }
+}

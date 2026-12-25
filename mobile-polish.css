@@ -1,0 +1,108 @@
+/* v52: всё ниже относится только к телефону. */
+.advantages-bloom-phone { display: none; }
+@media (max-width: 720px) {
+  /* Корневой скроллер не должен позволять сдвиг страницы вбок. */
+  html { overflow-x: hidden; overscroll-behavior-x: none; }
+  body { max-width: 100%; }
+
+  /* Два закреплённых кадра используют одну и ту же точку начала.
+     Следующий экран не въезжает из-под леса: он ждёт за ним на месте.
+     Запас длины до следующей панели включает весь участок зума. */
+  .next-screen {
+    --problem-lead: 120svh;
+    --hold-distance: 75svh;
+    --problem-tail: 40svh;
+    margin-top: calc(-1 * (var(--problem-lead) + 100svh));
+    margin-top: calc(-1 * (var(--problem-lead) + 100dvh));
+  }
+  .next-screen::after {
+    height: calc(var(--problem-lead) + var(--reveal-distance) + var(--hold-distance) + var(--problem-tail));
+  }
+  .has-mobile-panel-motion .next-screen::after {
+    height: calc(var(--problem-lead) + var(--reveal-distance) + var(--hold-distance) + var(--problem-tail) + var(--mobile-enter));
+  }
+  .problem-anchor { top: calc(var(--problem-lead) + var(--reveal-distance)); }
+  .next-screen .problem-frame,
+  .has-mobile-panel-motion .next-screen .problem-frame {
+    position: sticky;
+    top: var(--mobile-problem-pin-top, 0px);
+    min-height: 100svh;
+    min-height: 100lvh;
+    background: transparent;
+  }
+  /* Заголовок раздела и весь текст прокручиваются как единый кадр. */
+  .next-screen .problem-frame .problem-label {
+    transform: none;
+    font: 700 23px/1.2 "Cormorant Garamond", Georgia, serif;
+  }
+  .advantages-screen .advantages-heading {
+    font: 700 23px/1.2 "Cormorant Garamond", Georgia, serif;
+  }
+  .about-screen .about-intro, .about-screen .about-personal {
+    font-size: 18px;
+    line-height: 1.28;
+  }
+  /* Когда браузер сворачивает панели, финальная карточка должна
+     иметь запас до максимальной высоты окна. Тогда c >= enter даже
+     на последнем пикселе скролла, наклон полностью обнуляется. */
+  .has-mobile-panel-motion .closing-panel {
+    min-height: calc(100lvh - 2 * var(--closing-edge));
+  }
+  .has-mobile-panel-motion .closing-stage {
+    padding-bottom: calc(var(--closing-edge) + var(--mobile-enter) + 2px);
+  }
+  /* Один SVG, как у «Для кого»: неизменные пять линий, поля
+     и прозрачность. На светлых экранах тёмный оттенок той же сетки. */
+  .problem-frame::before, .advantages-screen::before,
+  .about-screen::before, .faq-screen::before {
+    content: "";
+    position: absolute;
+    inset: 0 2.976190476%;
+    background: url("assets/audience-grid.svg") center / 100% 100% no-repeat;
+    opacity: var(--grid-opacity);
+    pointer-events: none;
+  }
+  .problem-frame::before, .advantages-screen::before { z-index: 2; }
+  .about-screen::before, .faq-screen::before { z-index: -1; filter: brightness(0); }
+  .closing-panel {
+    background-image: url("assets/mobile-grid-v51.svg");
+    background-position: center;
+    background-size: 94.047619vw 100%;
+    background-repeat: no-repeat;
+  }
+  /* Изображение с исходными кадрами распускания не зависит от
+     разрешения Safari на автозапуск видео. Десктопное видео сохранено. */
+  .advantages-screen .advantages-bloom { display: none !important; }
+  .advantages-screen .advantages-bloom-phone { display: block; opacity: 1; }
+  .advantages-screen .advantages-static { display: none !important; }
+  .advantages-screen .advantage-3 .advantage-description { width: 100% !important; overflow-wrap: break-word; }
+}
+@media (max-width: 540px) {
+  .next-screen .problem-frame {
+    min-height: 100svh;
+    min-height: 100lvh;
+    padding-top: 64px;
+    padding-bottom: 16px;
+  }
+  .next-screen .problem-frame .problem-label {
+    margin-left: 3.435897cqw;
+    margin-bottom: clamp(20px, 4svh, 32px);
+  }
+  .next-screen .problem-frame .problem-description {
+    margin-top: clamp(16px, 3svh, 24px);
+  }
+  .next-screen .problem-frame .problem-flower {
+    margin-top: 8px;
+    max-height: min(300px, 38svh);
+    object-fit: contain;
+  }
+  .advantages-screen .advantages-heading {
+    top: 64px;
+    left: 6%;
+  }
+  .advantages-screen .advantage-1 { top: max(27.1cqw, 108px); }
+}
+@media (max-width: 720px) and (prefers-reduced-motion: reduce) {
+  .advantages-screen .advantages-bloom-phone { display: none; }
+  .advantages-screen .advantages-static { display: block !important; }
+}

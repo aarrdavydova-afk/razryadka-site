@@ -112,8 +112,7 @@ h1 {
 .problem-flower {
   position: absolute; display: block; z-index: 1; left: 48.6%; top: 32%;
   width: 54%; height: auto; object-fit: contain; pointer-events: none;
-  mask-image: linear-gradient(to right, transparent, black 3%, black 97%, transparent), linear-gradient(to bottom, transparent, black 3%, black 97%, transparent);
-  mask-composite: intersect;
+  /* Фон ролика согласован с фоном сайта; составная маска видео не нужна. */
 }
 .problem-grid { opacity: var(--grid-opacity); position: absolute; display: block; width: 94.047619%; height: auto; max-width: none; pointer-events: none; }
 .problem-grid-primary { left: 2.97619%; top: -16.111111%; }
@@ -181,10 +180,8 @@ h1 {
 .advantages-static { display: none; }
 .advantages-screen.is-video-unavailable .advantages-bloom { display: none; }
 .advantages-screen.is-video-unavailable .advantages-static { display: block; }
-.advantages-screen.is-motion-ready .advantage:not(.is-text-revealed),
-.advantages-screen.is-motion-ready .advantages-heading:not(.is-text-revealed) { opacity: 0; transform: translateY(12px); }
+.advantages-screen.is-motion-ready .advantage:not(.is-text-revealed) { opacity: 0; transform: translateY(12px); }
 .advantages-screen.is-motion-ready:not(.is-revealed) .advantages-bloom { opacity: 0; }
-.advantages-screen.is-motion-ready .advantages-heading.is-text-revealed,
 .advantages-screen.is-motion-ready .advantage.is-text-revealed {
   opacity: 1; transform: translateY(0); transition: opacity .78s ease, transform .78s cubic-bezier(.22,.61,.36,1);
   transition-delay: var(--appearance-delay, 0s);
@@ -196,7 +193,7 @@ h1 {
 @media (prefers-reduced-motion: reduce) {
   .advantages-bloom { display: none; }
   .advantages-static { display: block; }
-  .advantages-screen.is-motion-ready .advantage, .advantages-screen.is-motion-ready .advantages-heading {
+  .advantages-screen.is-motion-ready .advantage {
     opacity: 1!important; transform: none!important; transition: none!important;
   }
 }

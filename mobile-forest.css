@@ -1,0 +1,116 @@
+/* Первый экран телефона, отдельно от десктопного параллакса.
+   Фрейм-референс: 390 × 844. Исходная иллюстрация: 940 × 1672. */
+.mobile-forest-world, .mobile-intro-break { display: none; }
+.forest-desktop-picture, .forest-copy { display: contents; }
+
+@media (max-width: 720px) {
+  /* Видимая высота меняется при скрытии панелей мобильного браузера.
+     Дистанция зума остаётся 120svh, а закреплённый кадр заполняет окно. */
+  .forest-scroll { height: 220vh; height: 220svh; height: calc(120svh + 100dvh); }
+  .forest-stage { height: 100vh; height: 100svh; height: 100dvh; }
+  .next-screen { margin-top: -100svh; margin-top: -100dvh; }
+  .problem-anchor { top: 0; }
+  .forest-world { display: none; }
+  .forest-stage.is-forest-finished .mobile-forest-world { visibility: hidden; }
+  .mobile-forest-world {
+    display: block;
+    position: absolute;
+    left: calc(50% - 1.9cqw);
+    top: 50%;
+    width: 940px;
+    height: 1672px;
+    transform: translate(-50%, -50%) scale(var(--mobile-fit, 1));
+    transform-origin: center;
+    pointer-events: none;
+    isolation: isolate;
+  }
+  .mobile-forest-layer {
+    position: absolute;
+    inset: 0;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 100% 100%;
+    transform-origin: 34% 60%;
+    pointer-events: none;
+    will-change: transform;
+  }
+  .mobile-forest-bg { background-image: url("assets/mobile/forest-bg.webp"); }
+  .mobile-forest-middle { background-image: url("assets/mobile/forest-middle.webp"); }
+  .mobile-forest-front { background-image: url("assets/mobile/forest-front.webp"); }
+  .mobile-forest-poster {
+    background-image: url("assets/mobile/forest-original.webp");
+    opacity: 1;
+    will-change: transform, opacity;
+  }
+  .mobile-forest-sparks {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: var(--spark-opacity, 0);
+  }
+  .mobile-forest-sparks::before, .mobile-forest-sparks::after {
+    content: "";
+    position: absolute;
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #ffffe6 0 7%, #ffe1a0 12%, rgba(255,230,141,.30) 26%, transparent 68%);
+    transform: translate3d(var(--spark-x, 0px), var(--spark-y, 0px), 0);
+  }
+  .mobile-forest-sparks::before { left: 36%; top: 54%; }
+  .mobile-forest-sparks::after { left: 62%; top: 49%; transform: translate3d(calc(-1 * var(--spark-x, 0px)), var(--spark-y, 0px), 0) scale(.6); }
+  .mobile-intro-break { display: initial; }
+  /* Макет телефона не содержит верхней навигации. Ссылки и навигация
+     на широком экране остаются на прежнем месте. */
+  .forest-interface { background: none; }
+  .forest-interface .menu { display: none; }
+  .forest-copy {
+    position: absolute;
+    top: 30%;
+    left: 2.5641%;
+    right: 2.5641%;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(16px, 4.1cqw, 24px);
+  }
+  .forest-interface h1 {
+    position: static;
+    font-size: clamp(24px, 8.2051cqw, 43px);
+    line-height: 1.2;
+    letter-spacing: 0;
+  }
+  .forest-interface .intro {
+    position: static;
+    margin-left: 17.568%;
+    width: 80.11%;
+    font-family: "Golos Text Problem", Arial, sans-serif;
+    font-size: clamp(15px, 4.6154cqw, 23px);
+    line-height: 1.2;
+  }
+  .forest-interface .learn-more {
+    left: 2.5641%;
+    top: 79.62%;
+    bottom: auto;
+    font-family: "Golos Text Problem", Arial, sans-serif;
+    font-size: clamp(15px, 4.6154cqw, 20px);
+    min-height: 44px;
+    height: auto;
+    min-width: 0;
+    padding: 8px 8px;
+    border-radius: 9px;
+  }
+}
+@media (max-width: 720px) and (max-height: 650px) {
+  .forest-copy { top: 27%; }
+  .forest-interface .learn-more { top: 80%; }
+}
+@media (max-width: 720px) and (max-height: 480px) {
+  .forest-copy { top: 12%; gap: 12px; }
+  .forest-interface h1 { font-size: min(8.2051cqw, 6.5vh); }
+  .forest-interface .intro { font-size: min(4.6154cqw, 4.1vh); }
+  .forest-interface .learn-more { top: auto; bottom: 6%; }
+}
+@media (max-width: 720px) and (prefers-reduced-motion: reduce) {
+  .mobile-forest-layer { will-change: auto; }
+  .mobile-forest-sparks { display: none; }
+}

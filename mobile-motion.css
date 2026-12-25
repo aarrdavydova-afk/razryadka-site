@@ -1,0 +1,73 @@
+/* Узкие экраны: панели сохраняют свою естественную высоту. Въезд и
+   выезд имеют отдельный запас прокрутки, а содержимое читается без сжатия. */
+@media (max-width: 850px) and (prefers-reduced-motion: no-preference) {
+  .has-mobile-panel-motion {
+    --mobile-view: 100svh;
+    --mobile-enter: 70svh;
+    --mobile-exit: 70svh;
+  }
+  .has-mobile-panel-motion .next-screen::after {
+    height: calc(var(--reveal-distance) + var(--hold-distance) + var(--mobile-enter));
+  }
+  .has-mobile-panel-motion .problem-frame {
+    top: min(0px, calc(var(--mobile-view) - var(--mobile-problem-height, 100svh)));
+    top: min(0px, calc(100dvh - var(--mobile-problem-height, 100svh)));
+  }
+  .has-mobile-panel-motion .about-stage {
+    margin-top: calc(-1 * (var(--mobile-view) + var(--mobile-enter)));
+    padding-bottom: calc(var(--mobile-enter) + var(--mobile-exit));
+    pointer-events: none;
+    overflow-anchor: none;
+  }
+  .has-mobile-panel-motion .about-anchor { top: var(--mobile-enter); }
+  .has-mobile-panel-motion .about-screen {
+    pointer-events: auto;
+    border-radius: var(--mobile-about-radius, 0px);
+    transform-origin: center var(--mobile-about-origin, 0px);
+    transform: translate3d(var(--mobile-about-x, 0px), var(--mobile-about-y, 0px), 0)
+      rotate(var(--mobile-about-angle, 0deg)) scale(var(--mobile-about-scale, 1));
+  }
+  .has-mobile-panel-motion .about-stage.is-mobile-about-moving .about-screen {
+    will-change: transform;
+  }
+  .has-mobile-panel-motion .advantages-stage {
+    margin-top: calc(-1 * (var(--mobile-view) + var(--mobile-exit)));
+    z-index: 3;
+  }
+  .has-mobile-panel-motion .advantages-stage::after {
+    content: ""; display: block; height: var(--mobile-exit);
+  }
+  .has-mobile-panel-motion .advantages-screen {
+    position: sticky; top: 0; min-height: var(--mobile-view);
+  }
+  .has-mobile-panel-motion:not(.is-mobile-advantages-underlay) .advantages-stage {
+    visibility: hidden; pointer-events: none;
+  }
+  .has-mobile-panel-motion .advantages-anchor { top: var(--mobile-exit); }
+
+  .has-mobile-panel-motion .footer-flow .faq-screen {
+    position: sticky; top: min(0px, calc(var(--mobile-view) - var(--mobile-faq-height, 100svh)));
+    z-index: 1;
+  }
+  .has-mobile-panel-motion .closing-stage {
+    margin-top: calc(-1 * var(--mobile-view));
+    padding-bottom: calc(var(--closing-edge) + var(--mobile-enter));
+    overflow: clip;
+    pointer-events: none;
+    overflow-anchor: none;
+  }
+  .has-mobile-panel-motion .closing-anchor { top: var(--mobile-enter); }
+  .has-mobile-panel-motion .footer-flow .faq-screen > * {
+    opacity: var(--mobile-faq-opacity, 1);
+  }
+  .has-mobile-panel-motion .closing-panel {
+    min-height: calc(var(--mobile-view) - 2 * var(--closing-edge));
+    pointer-events: auto;
+    transform-origin: center top;
+    transform: translate3d(var(--mobile-closing-x, 0px), var(--mobile-closing-y, 0px), 0)
+      rotate(var(--mobile-closing-angle, 0deg)) scale(var(--mobile-closing-scale, 1));
+  }
+  .has-mobile-panel-motion .closing-stage.is-mobile-closing-moving .closing-panel {
+    will-change: transform;
+  }
+}

@@ -1,0 +1,161 @@
+/* Мобильные фреймы из Figma (390 × 844), v48.
+   Десктопные стили, видео и логика скролла остаются прежними. */
+.mobile-section-copy,
+.mobile-section-break { display: none; }
+
+@media (max-width: 720px) {
+  .desktop-section-copy { display: none; }
+  .mobile-section-copy { display: inline; }
+  .mobile-section-break { display: initial; }
+
+  /* Одна и та же сетка для обоих экранов, ровно пять линий.
+     X-координаты из макета: 10, 104.286, 204.5, 301.5, 380.
+     Вертикальное затухание одинаково на обоих экранах.
+     Старые растровые/SVG слои сетки на телефоне отключены. */
+  .problem-frame .problem-grid,
+  .advantages-screen .advantages-grid { display: none; }
+
+  .problem-frame::before,
+  .advantages-screen::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background:
+      linear-gradient(to bottom, rgba(255,255,255,.062), rgba(255,255,255,.31)) 2.5641% 0 / 1px 100% no-repeat,
+      linear-gradient(to bottom, rgba(255,255,255,.062), rgba(255,255,255,.31)) 26.74% 0 / 1px 100% no-repeat,
+      linear-gradient(to bottom, rgba(255,255,255,.062), rgba(255,255,255,.31)) 52.4359% 0 / 1px 100% no-repeat,
+      linear-gradient(to bottom, rgba(255,255,255,.062), rgba(255,255,255,.31)) 77.3077% 0 / 1px 100% no-repeat,
+      linear-gradient(to bottom, rgba(255,255,255,.062), rgba(255,255,255,.31)) 97.4359% 0 / 1px 100% no-repeat;
+  }
+
+  .problem-frame .problem-label,
+  .problem-frame .problem-heading,
+  .problem-frame .problem-description { z-index: 3; }
+  .advantages-screen .advantages-heading,
+  .advantages-screen .advantage { z-index: 3; }
+}
+
+/* Портретная мобильная композиция. Размеры пересчитываются от ширины,
+   а на невысоких телефонах секции сохраняют всю высоту макета. */
+@media (max-width: 540px) {
+  .problem-frame,
+  .advantages-screen {
+    min-height: max(100svh, 216.410256cqw);
+    aspect-ratio: auto;
+    display: block;
+    padding: 0;
+  }
+  /* mobile-motion.css устанавливает min-height на закреплённый экран;
+     сохраняем также высоту референса, чтобы ничего не обрезалось. */
+  .has-mobile-panel-motion .advantages-screen {
+    min-height: max(var(--mobile-view, 100svh), 216.410256cqw);
+  }
+
+  /* ПРОБЛЕМА: естественный поток, чтобы цветок никогда не накрывал
+     абзац, даже при переносе строк или увеличении системного шрифта. */
+  .problem-frame {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    padding: 4.1cqw 2.564103cqw 8cqw;
+    gap: 0;
+  }
+  .problem-frame .problem-label,
+  .advantages-screen .advantages-heading {
+    position: absolute;
+    left: 2.564103cqw;
+    top: 4.1cqw;
+    margin: 0;
+    font: 700 4.359cqw/1.2 "Cormorant Garamond", Georgia, serif;
+  }
+  .problem-frame .problem-label {
+    position: relative;
+    inset: auto;
+    margin: 0 0 25cqw;
+  }
+  .problem-frame .problem-heading {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    margin: 0;
+    align-self: flex-start;
+    font: 700 7.179487cqw/1.2 "Cormorant Garamond", Georgia, serif;
+    word-break: normal;
+    overflow-wrap: anywhere;
+  }
+  .problem-frame .problem-description {
+    position: relative;
+    inset: auto;
+    align-self: flex-start;
+    width: 77.1cqw;
+    max-width: 100%;
+    margin-top: 9.5cqw;
+    font-size: 4.102564cqw;
+    line-height: 1.2;
+  }
+  .problem-frame .problem-description p { margin: 0; }
+  .problem-frame .problem-flower {
+    position: relative;
+    inset: auto;
+    align-self: center;
+    width: 100%;
+    height: auto;
+    margin-top: 5cqw;
+    z-index: 1;
+  }
+
+  /* ПРЕИМУЩЕСТВА — 01 и 02 слева, 03 справа.
+     На 390 px: начало групп около y=107, 264, 431. */
+  .advantages-screen .advantage {
+    position: absolute;
+    display: block;
+    inset: auto;
+    width: 68.2cqw !important;
+    max-width: none;
+    left: 1.794872cqw;
+    margin: 0;
+  }
+  .advantages-screen .advantage-1 { top: 27.1cqw; }
+  .advantages-screen .advantage-2 { top: 67.35cqw; }
+  .advantages-screen .advantage-3 {
+    top: 110.25cqw;
+    left: 52.307692cqw;
+    width: 47.1cqw !important;
+  }
+  .advantages-screen .advantage-number {
+    position: relative;
+    inset: auto;
+    margin: 0 0 1.6cqw;
+    font: 700 9.230769cqw/1 "Cormorant Garamond", Georgia, serif;
+  }
+  .advantages-screen .advantage h3 {
+    position: relative;
+    inset: auto;
+    margin: 0 0 1.65cqw;
+    font: 700 7.179487cqw/1.15 "Cormorant Garamond", Georgia, serif;
+  }
+  .advantages-screen .advantage-description {
+    position: relative;
+    inset: auto;
+    margin: 0;
+    max-width: none;
+    font: 400 4.102564cqw/1.2 "Golos Text Problem", Arial, sans-serif;
+  }
+  .advantages-screen .advantage-3 .advantage-number {
+    font-size: 10.25641cqw;
+    margin-bottom: 3.2cqw;
+  }
+  .advantages-screen .advantage-3 h3 { font-size: 6.666667cqw; }
+  .advantages-screen .advantages-branch {
+    position: absolute;
+    left: -2.307692cqw;
+    top: 114.615385cqw;
+    bottom: auto;
+    width: 102.820513cqw;
+    height: auto;
+    z-index: 1;
+  }
+}

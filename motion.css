@@ -44,7 +44,8 @@ html.is-wheel-smoothing { scroll-behavior: auto; }
   }
   .is-pinned-motion .about-screen {
     width: 100%; height: 100%; aspect-ratio: auto; pointer-events: auto;
-    border-radius: var(--about-slide-radius, 0px);
+    /* На остановке панель закрывает окно целиком; скругление только при движении. */
+    border-radius: calc(var(--about-slide-radius, 0px) * 1.35);
     transform-origin: center center;
     transform: translate3d(var(--about-slide-x, 0px), var(--about-slide-y, 0px), 0)
                rotate(var(--about-slide-angle, 0deg)) scale(var(--about-slide-scale, 1));

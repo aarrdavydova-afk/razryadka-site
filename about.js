@@ -66,9 +66,24 @@
   }
   const breath = section.querySelector('.about-practice-1');
   const toggle = breath.querySelector('.about-breath-toggle');
+  const circles = breath.querySelector('.about-breath-circles');
+  let breathAnimation = null;
+  let cycle = 0;
   toggle.addEventListener('click', () => {
-    const paused = breath.classList.toggle('is-breath-paused');
-    toggle.setAttribute('aria-pressed', String(paused));
-    toggle.setAttribute('aria-label', paused ? 'Продолжить дыхательную анимацию' : 'Приостановить дыхательную анимацию');
+    // Scale the circle shapes only; the "Дыши" label is a stationary sibling.
+    const currentCycle = ++cycle;
+    breathAnimation?.cancel();
+    if (reduced.matches || !circles) return;
+    toggle.setAttribute('aria-label', 'Начать дыхательное упражнение заново');
+    breathAnimation = circles.animate([
+      { transform: 'scale(1)', offset: 0, easing: 'cubic-bezier(.4,0,.4,1)' },
+      { transform: 'scale(.70)', offset: .4, easing: 'cubic-bezier(.4,0,.4,1)' },
+      { transform: 'scale(1)', offset: 1 }
+    ], { duration: 10000, iterations: 1, fill: 'none' });
+    breathAnimation.finished.then(() => {
+      if (currentCycle !== cycle) return;
+      breathAnimation = null;
+      toggle.setAttribute('aria-label', 'Начать дыхательное упражнение: вдох 4 секунды, выдох 6 секунд');
+    }).catch(() => { /* An interrupted cycle is restarted by the next click. */ });
   });
 })();
