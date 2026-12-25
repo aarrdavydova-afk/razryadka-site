@@ -51,28 +51,25 @@
   };
   let queued = false;
   let flowerStarted = false;
+  let flowerRun = 0;
 
-  // Ролик уже закодирован на две секунды при 30 кадрах/с.
-  // Воспроизводим его один раз за проход, без постоянных seek/play/pause.
+  // Исходное увядание с альфа-каналом: 60 кадров за 2 секунды, один проход.
+  // Те же условия запуска и сброса; статичный прозрачный кадр до запуска.
   function updateFlower(shouldPlay, shouldReset) {
     if (shouldReset || reduced.matches) {
-      if (flowerStarted || flower.currentTime > 0) {
-        flower.pause();
-        flower.currentTime = 0;
-      }
+      if (flowerStarted) flower.src = flower.dataset.poster;
       flowerStarted = false;
       return;
     }
     if (!shouldPlay || flowerStarted) return;
     flowerStarted = true;
-    flower.muted = true;
-    flower.defaultMuted = true;
-    flower.playbackRate = 1;
-    flower.play().catch(() => {
-      // Не повторяем запрос воспроизведения на каждом кадре прокрутки.
-      // При возвращении к первому экрану ролик можно запустить снова.
-    });
+    flowerRun++;
+    // Новый URL при повторном входе перезапускает анимированный WebP.
+    flower.src = flower.dataset.animation + (flowerRun === 1 ? '' : '?play=' + flowerRun);
   }
+  flower.addEventListener('error', () => {
+    if (flower.getAttribute('src') !== flower.dataset.poster) flower.src = flower.dataset.poster;
+  });
 
   function render() {
     queued = false;

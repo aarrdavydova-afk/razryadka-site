@@ -101,7 +101,7 @@ h1 {
 }
 .problem-label { left: 3.095238%; top: 5.555556%; width: 26.547619%; font-size: 1.785714cqw; }
 .problem-heading { font-size: 3.869048cqw; }
-.problem-label, .problem-heading, .problem-description { z-index: 2; }
+.problem-label, .problem-heading, .problem-description { z-index: 3; }
 .problem-heading-first { left: 26.79%; top: 18.89%; width: 48.39%; }
 .problem-heading-second { left: 2.97619%; top: 36.444444%; width: 48.392857%; }
 .problem-description {
@@ -112,9 +112,9 @@ h1 {
 .problem-flower {
   position: absolute; display: block; z-index: 1; left: 48.6%; top: 32%;
   width: 54%; height: auto; object-fit: contain; pointer-events: none;
-  /* Фон ролика согласован с фоном сайта; составная маска видео не нужна. */
+  /* Прозрачная анимация без фоновой заливки. */
 }
-.problem-grid { opacity: var(--grid-opacity); position: absolute; display: block; width: 94.047619%; height: auto; max-width: none; pointer-events: none; }
+.problem-grid { opacity: var(--grid-opacity); position: absolute; z-index: 2; display: block; width: 94.047619%; height: auto; max-width: none; pointer-events: none; }
 .problem-grid-primary { left: 2.97619%; top: -16.111111%; }
 .problem-grid-secondary { left: -367.97619%; top: 1077.333333%; }
 @media (max-width: 720px) {
